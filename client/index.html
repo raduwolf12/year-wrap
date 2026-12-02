@@ -54,10 +54,14 @@
       font: inherit; font-weight: 800; font-size: 15px; background: var(--fg); color: var(--bg); cursor: pointer; }
     .cta:disabled { opacity: .6; cursor: default; }
     .brand { position: absolute; bottom: 16px; left: 26px; font-size: 12px; font-weight: 800; letter-spacing: .1em; opacity: .7; }
+    .soon-dots { display: flex; gap: 8px; margin-top: 14px; }
+    .soon-dots i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; animation: soon-pulse 1.2s ease-in-out infinite; }
+    .soon-dots i:nth-child(2) { animation-delay: .2s; } .soon-dots i:nth-child(3) { animation-delay: .4s; }
+    @keyframes soon-pulse { 50% { opacity: .25; transform: scale(.7); } }
     .slide .deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
     .deco > * { position: absolute; }
     @media (prefers-reduced-motion: reduce) {
-      .rise, .months .fill, .slide .shape, .deco > * { animation: none !important; opacity: 1; }
+      .rise, .months .fill, .slide .shape, .deco > *, .soon-dots i { animation: none !important; opacity: 1; }
       .rise { transform: none; }
     }
   </style>
@@ -256,8 +260,27 @@
         deco(d, 'shape', 'width:240px;height:240px;background:' + p[2] + ';bottom:-70px;left:-90px;animation-delay:-4s')
       }
     }
+    // Placeholder for years after the newest edition: their December edition is still being built.
+    var UPCOMING = {
+      id: 'soon', name: 'Coming soon', autoplay: false, order: ['soon'],
+      palettes: [['#121212', '#1db954', '#7b2ff7', '#fff']],
+      decor: CLASSIC.decor,
+      slides: { soon: { build: function (s, w) {
+        var now = new Date()
+        var due = now.getFullYear() > w.year || (now.getFullYear() === w.year && now.getMonth() === 11)
+        line(s, 'k', 'TREK Wrapped ' + w.year)
+        line(s, 'h', 'Your ' + w.year + ' Wrapped is being built', .15).style.fontSize = '40px'
+        line(s, 'p', due ? 'It\'s almost ready. Check back soon.'
+          : 'Keep travelling. Come back in December ' + w.year + ' to see your year, with a brand-new look.', .35)
+        var dots = el('div', 'soon-dots rise'); dots.style.animationDelay = '.55s'
+        for (var i = 0; i < 3; i++) dots.appendChild(el('i'))
+        s.appendChild(dots)
+      } } }
+    }
     function editionFor(year) {
-      return (window.TrekWrapPick && window.TrekWrapPick(window.TrekWrapEditions || [], year)) || CLASSIC
+      var eds = window.TrekWrapEditions || []
+      if (window.TrekWrapIsUpcoming && window.TrekWrapIsUpcoming(eds, year)) return UPCOMING
+      return (window.TrekWrapPick && window.TrekWrapPick(eds, year)) || CLASSIC
     }
     function applyEditionCss(ed) {
       if (!ed.css || ed._styled) return
@@ -274,7 +297,7 @@
       applyEditionCss(ed)
       var autoplay = ed.autoplay !== false
       var DUR = ed.durationMs || 6500
-      var slides = (w.tripCount ? (ed.order || DEFAULT_ORDER) : ['intro'])
+      var slides = (w.tripCount || ed === UPCOMING ? (ed.order || DEFAULT_ORDER) : ['intro'])
         .map(function (id) { return (ed.slides && ed.slides[id]) || SLIDES[id] })
         .filter(function (def) { return def && (!def.has || def.has(w)) })
 

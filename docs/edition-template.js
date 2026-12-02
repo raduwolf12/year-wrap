@@ -1,7 +1,7 @@
 // TEMPLATE: copy to client/editions/<YEAR>.js (see docs/EDITIONS.md), then replace every TODO.
 // One file = one year's whole look and feel. Everything except year/id/name/palettes/decor is optional.
 ;(window.TrekWrapEditions = window.TrekWrapEditions || []).push({
-  year: 2027,                 // TODO: the year this edition wraps. Years after it borrow it until the next release.
+  year: 2027,                 // TODO: the year this edition wraps. Shipping it replaces that year's "being built" placeholder.
   id: 'todo',                 // TODO: unique lowercase id; all CSS below is scoped under .t-<id>
   name: 'TODO Edition Name',  // shown on the intro slide and in every slide's footer
   tagline: 'TODO: one line for the intro. {year} is replaced with the year.',

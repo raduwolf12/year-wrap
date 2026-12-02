@@ -24,7 +24,7 @@ Year Wrap adds a page to the top navigation that plays your chosen year back as 
 
 ### A new edition every December
 
-Like the big music recaps, every year gets its own edition: a new look and at least one new idea. Past years keep the edition they shipped with. A year whose edition hasn't been released yet borrows the newest earlier one.
+Like the big music recaps, every year gets its own edition: a new look and at least one new idea. Past years keep the edition they shipped with. Years after the newest edition show a "your wrap is being built, come back in December" placeholder until their edition is released.
 
 | Year | Edition | Look | New idea |
 |---|---|---|---|

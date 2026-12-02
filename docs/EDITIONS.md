@@ -1,8 +1,10 @@
 # Releasing a new Year Wrap edition
 
 Every December the wrap gets a new edition: a new look, and at least one new idea. Past years keep the
-edition they shipped with forever. A year without its own edition yet borrows the newest earlier one, so
-nothing breaks while a release is in the works. Years before the first edition use the built-in Classic.
+edition they shipped with forever. Years after the newest edition show a "your wrap is being built, come
+back in December <year>" placeholder (no stats) until their edition ships; in December itself it says it's
+almost ready. Shipping `<YEAR>.js` replaces the placeholder for that year automatically. Years before the
+first edition use the built-in Classic, and a skipped year between two editions uses the earlier one.
 
 | Year | Edition | Look | New idea |
 |---|---|---|---|
@@ -34,7 +36,7 @@ slide, optionally a personality set and pacing).
 4. Add a sample trip for `<YEAR>` to `dev-fixtures.json` (and restart `dev`; fixtures don't hot-reload).
 5. `npm test`: checks the file loads, is wired up, has valid palettes, scoped CSS, and the year mapping.
 6. `npx trek-plugin-sdk dev`, open http://localhost:4317/preview, and step through the new year, the year
-   before it (unchanged?) and a future year (borrows the new edition?). Check light and dark TREK themes.
+   before it (unchanged?) and the year after (shows the "being built" placeholder?). Check light and dark TREK themes.
 7. Retake `docs/screenshot.png` with the new edition, and add a row to the table above and in the README.
 8. Bump the **minor** version in `trek-plugin.json` and `package.json`, then `npx trek-plugin-sdk validate`.
 9. Commit, push, and publish the release (tag `vX.Y.0`).

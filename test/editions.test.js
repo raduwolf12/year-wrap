@@ -39,7 +39,14 @@ for (const e of editions) {
 const years = editions.map((e) => e.year).sort((a, b) => a - b)
 assert.strictEqual(pick(editions, years[0] - 1), null, 'years before the first edition fall back to Classic')
 for (const y of years) assert.strictEqual(pick(editions, y).year, y, `${y} uses its own edition`)
-assert.strictEqual(pick(editions, years[years.length - 1] + 5).year, years[years.length - 1], 'future years borrow the latest edition')
 assert.strictEqual(pick([{ year: 2023 }, { year: 2026 }], 2025).year, 2023, 'a gap year uses the newest earlier edition')
+
+// Years after the newest edition get the "being built" placeholder; released and past years never do.
+const upcoming = ctx.window.TrekWrapIsUpcoming
+const newest = years[years.length - 1]
+assert.strictEqual(upcoming(editions, newest + 1), true, 'the year after the newest edition is upcoming')
+assert.strictEqual(upcoming(editions, newest + 5), true, 'later years are upcoming too')
+for (const y of [...years, years[0] - 3]) assert.strictEqual(upcoming(editions, y), false, `${y} is not upcoming`)
+assert.strictEqual(upcoming([], 2030), false, 'no editions loaded: no placeholder (Classic instead)')
 
 console.log(`ok: ${editions.length} editions (${years.join(', ')}), resolver checks pass`)
