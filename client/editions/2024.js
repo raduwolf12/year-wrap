@@ -131,7 +131,7 @@
       '.t-loud .ticket { position: relative; z-index: 4; align-self: flex-start; min-width: 290px; max-width: 100%; padding: 16px 24px 18px; background: var(--fg); color: var(--bg);',
       '  border: 4px dashed var(--bg); outline: 4px solid var(--fg); box-shadow: 9px 9px 0 var(--a); rotate: -2deg; }',
       '.t-loud .ticket:focus-visible { outline-color: var(--b); }',
-      '.t-loud .prize { font-size: 104px; line-height: 1; letter-spacing: -.04em; overflow-wrap: anywhere; }',
+      '.t-loud .prize { font-size: 104px; font-weight: 900; line-height: 1; letter-spacing: -.04em; overflow-wrap: anywhere; }',
       '.t-loud .ticket.small .prize { font-size: 46px; padding: 18px 0 6px; }',
       '.t-loud .unit { font-family: ui-monospace, Consolas, monospace; font-size: 14px; font-weight: 800; letter-spacing: .08em; margin-top: 6px; }',
       '.t-loud .foil { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; transition: opacity .45s; }',

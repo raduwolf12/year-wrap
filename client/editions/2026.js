@@ -17,13 +17,14 @@
   }
   var STATUS_ICON = { 'Jet-setter': '✈️', 'Slow traveller': '🌙', 'Spontaneous': '⚡', 'Planner': '🗺️', 'Explorer': '🧭' }
 
-  // Rarity from the data: a trip across New Year is ultra rare; 10+ days or the most places saved is rare.
-  // The #1 pull is always at least rare.
+  // Rarity from the data, four tiers so a year's pulls spread out: across New Year is legendary,
+  // two weeks or more is ultra rare, a week or more is rare. The #1 pull is always at least rare.
+  var TIERS = ['Legendary', 'Ultra rare', 'Rare', 'Common']
   function rarity(t, w, n) {
     var y = String(w.year)
-    if ((t.start && t.start.slice(0, 4) < y) || (t.end && t.end.slice(0, 4) > y)) return ['ultra', 'Ultra rare']
-    var maxPlaces = Math.max.apply(null, w.trips.map(function (x) { return x.placeCount || 0 }))
-    if (n === 1 || t.days >= 10 || (t.placeCount && t.placeCount === maxPlaces)) return ['rare', 'Rare']
+    if ((t.start && t.start.slice(0, 4) < y) || (t.end && t.end.slice(0, 4) > y)) return ['ultra', 'Legendary']
+    if (t.days >= 14) return ['epic', 'Ultra rare']
+    if (n === 1 || t.days >= 7) return ['rare', 'Rare']
     return ['common', 'Common']
   }
 
@@ -79,7 +80,7 @@
     })
     top.forEach(function (t, i) { var r = rarity(t, w, i + 1)[1]; counts[r] = (counts[r] || 0) + 1 })
     s.appendChild(fan)
-    k.line(s, 'p', 'Pulled: ' + ['Ultra rare', 'Rare', 'Common'].filter(function (r) { return counts[r] })
+    k.line(s, 'p', 'Pulled: ' + TIERS.filter(function (r) { return counts[r] })
       .map(function (r) { return counts[r] + ' ' + r.toLowerCase() }).join(', ') + '.', .45)
   } }
 
@@ -219,7 +220,7 @@
       } }
     },
     css: [
-      '.t-glow { font-family: "Arial Black", "Segoe UI Black", system-ui, sans-serif; }',
+      '.t-glow { font-family: "Arial Black", "Segoe UI Black", -apple-system, system-ui, sans-serif; font-weight: 900; }',
       '.t-glow .slide { align-items: center; text-align: center; }',
       '.t-glow .k { font-size: 24px; text-transform: none; letter-spacing: -.01em; opacity: 1; }',
       '.t-glow .mega { letter-spacing: -.05em; text-shadow: 0 0 34px color-mix(in srgb, var(--fg) 35%, transparent); overflow-wrap: anywhere; }',
@@ -265,6 +266,8 @@
       '@keyframes glow-pull { from { opacity: 0; transform: translateY(90px) rotate(-8deg) scale(.82); } 60% { opacity: 1; } }',
       '.t-glow .face .rar { position: absolute; top: 22px; right: 58px; padding: 4px 9px; border-radius: 999px; font-family: system-ui, sans-serif; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: #2a2a2a; color: #ddd; }',
       '.t-glow .face.rare .rar { background: var(--a); color: #111; }',
+      '.t-glow .face.epic .rar, .t-glow .mini.epic small { background: var(--b); color: #111; }',
+      '.t-glow .mini.epic { border-color: var(--b); }',
       '.t-glow .face.ultra .rar, .t-glow .mini.ultra small { background: ' + RAINBOW + '; color: #111; }',
       // Holo shine (the #1 card and its mini): follows the pointer, shimmers by itself on touch.
       '.t-glow .shine { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: screen; opacity: .6;',
@@ -297,12 +300,12 @@
       '.t-glow .open .pcard:nth-child(3) { transform: translateY(-22px); transition-delay: .59s; z-index: 1; }',
       // Collection: three minis fanned out, #1 in front.
       '.t-glow .fan { position: relative; width: 380px; height: 240px; margin: 10px auto 0; }',
-      '.t-glow .mini { position: absolute; left: 50%; top: 10px; width: 128px; height: 196px; margin-left: -64px; border-radius: 16px; background: #0c0c0c; border: 2px solid #444; overflow: hidden;',
+      '.t-glow .mini { position: absolute; left: 50%; top: 10px; width: 118px; height: 190px; margin-left: -59px; border-radius: 16px; background: #0c0c0c; border: 2px solid #444; overflow: hidden;',
       '  display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 14px; text-align: left; box-shadow: 0 14px 30px rgba(0,0,0,.5); }',
       '.t-glow .mini.rare { border-color: var(--a); }',
       '.t-glow .mini.ultra { border-color: #fff; }',
-      '.t-glow .mini.pos1 { transform: translateX(-122px) rotate(-9deg); }',
-      '.t-glow .mini.pos2 { transform: translateX(122px) rotate(9deg); }',
+      '.t-glow .mini.pos1 { transform: translateX(-126px) rotate(-9deg); }',
+      '.t-glow .mini.pos2 { transform: translateX(126px) rotate(9deg); }',
       '.t-glow .mini.pos0 { transform: translateY(-8px); z-index: 1; }',
       '.t-glow .mini small { align-self: flex-start; padding: 3px 7px; border-radius: 999px; background: #2a2a2a; color: #ddd; font-family: system-ui, sans-serif; font-size: 8.5px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }',
       '.t-glow .mini.rare small { background: var(--a); color: #111; }',
@@ -317,7 +320,7 @@
       '  font-size: 56px; letter-spacing: -.04em; color: #111; overflow: hidden; }',
       '.t-glow .yr { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; text-align: left; margin-top: 4px; }',
       '.t-glow .yr label { display: block; font-size: 13px; opacity: .85; }',
-      '.t-glow .yr ol { list-style: none; margin: 4px 0 0; padding: 0; font-size: 15px; line-height: 1.55; }',
+      '.t-glow .yr ol { list-style: none; margin: 4px 0 0; padding: 0; font-family: system-ui, sans-serif; font-weight: 600; font-size: 15px; line-height: 1.55; }',
       '.t-glow .yr li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
       '.t-glow .yr .big { font-size: 28px; letter-spacing: -.03em; overflow-wrap: anywhere; }',
       // Desktop landscape: drop the art block and tighten the card so everything fits 540px.
