@@ -154,14 +154,6 @@ async function buildWrap(ctx, year) {
     }
   }
 
-  // Atlas: countries the user has marked visited (all time — it carries no year).
-  const visited = await attempt(() => ctx.atlas.visited(), null)
-  let countriesVisited = null
-  if (visited) {
-    const list = Array.isArray(visited) ? visited : visited.countries || []
-    countriesVisited = list.length
-  }
-
   const totalDays = tripCards.reduce((s, t) => s + t.days, 0)
   const totalPlaces = tripCards.reduce((s, t) => s + t.placeCount, 0)
 
@@ -172,7 +164,6 @@ async function buildWrap(ctx, year) {
     totalDays,
     totalPlaces,
     distanceKm: Math.round(distanceKm),
-    countriesVisited,
     busiestMonth: busiestIdx >= 0 ? { name: MONTHS[busiestIdx], days: perMonthDays[busiestIdx] } : null,
     perMonthDays,
     perMonthTrips,

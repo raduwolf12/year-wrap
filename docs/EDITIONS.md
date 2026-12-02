@@ -8,11 +8,12 @@ first edition use the built-in Classic, and a skipped year between two editions 
 
 | Year | Edition | Look | New idea |
 |---|---|---|---|
-| ≤ 2022 | Classic (built in) | Bold duotones, drifting colour blobs | The original slide set |
+| ≤ 2021 | Classic (built in) | Bold duotones, drifting colour blobs | The original slide set |
+| 2022 | Neon Nights | Synthwave night, glowing numbers, moving neon floor | Tap-to-guess quiz: "which trip kept you away longest?" |
 | 2023 | Golden Hour | Retro gradient sky, striped setting sun, italic serif | "Your season": days away split by season |
 | 2024 | Loud | Flat neon, heavy type, hard shadows, hazard stripes | Fewer, faster slides plus "your year in one word" |
 | 2025 | Scrapbook | Cream paper, stickers and tape, highlighter numbers | Self-paced (no auto-advance), travel clubs |
-| 2026 | Neon Nights | Synthwave night, glowing numbers, moving neon floor | Tap-to-guess quiz: "which trip kept you away longest?" |
+| 2026 | Afterglow | Grainy black, blurred iridescent light, coral/lime/lavender, centred | Countdown to top-3 trip flip cards, top months, travel status, self-paced with a Next button |
 
 ## The idea behind it
 
@@ -29,7 +30,7 @@ slide, optionally a personality set and pacing).
 ## December checklist
 
 1. **Design** (start early, Spotify starts in June): pick a visual direction and one new idea that needs only
-   the data `/wrap` already returns (trips with days, places, months, spend, distance, countries).
+   the data `/wrap` already returns (trips with days, places, months, spend, distance). There is no year-specific country data: the Atlas only stores an all-time list.
    Don't change the server for an edition: the AI story cache key doesn't include the edition.
 2. `cp docs/edition-template.js client/editions/<YEAR>.js` and fill in every TODO.
 3. Add `<script src="./editions/<YEAR>.js"></script>` in `client/index.html` after the previous year's line.

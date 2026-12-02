@@ -9,6 +9,7 @@
   // Pacing. Omit both for the defaults (auto-advance every 6.5 s).
   // autoplay: false,         // self-paced: the viewer taps through
   // durationMs: 5000,
+  // nextButton: true,        // show a round "Next" button bottom-left (good with autoplay: false)
 
   // One palette per slide, cycling: [background, accent A, accent B, text]. Check text contrast on each.
   palettes: [['#101010', '#ff0066', '#00ccff', '#ffffff']],
@@ -20,7 +21,7 @@
     k.deco(d, 'blob', 'background:' + p[1] + ';' + (i % 2 ? 'left' : 'right') + ':-80px;top:-60px')
   },
 
-  // Which slides, in what order. Core ids: intro trips days first top month places distance countries
+  // Which slides, in what order. Core ids: intro trips days first top month places distance
   // spend personality story summary. Must start with intro and include summary. Omit for all core slides.
   order: ['intro', 'trips', 'days', 'signature', 'top', 'month', 'places', 'spend', 'personality', 'story', 'summary'],
 

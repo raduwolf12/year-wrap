@@ -14,7 +14,7 @@
     k.deco(d, 'sticker', 'background:' + p[2] + ';bottom:-40px;' + (flip ? 'right:-50px' : 'left:-50px') + ';transform:rotate(' + (flip ? 9 : -10) + 'deg)')
     k.deco(d, 'dots', 'bottom:70px;' + (flip ? 'left:-30px' : 'right:-30px'))
   },
-  order: ['intro', 'trips', 'days', 'first', 'month', 'places', 'countries', 'spend', 'personality', 'story', 'summary'],
+  order: ['intro', 'trips', 'days', 'first', 'month', 'places', 'distance', 'spend', 'personality', 'story', 'summary'],
   personalityLabel: 'Welcome to your travel club',
   personality: function (w) {
     var summer = w.perMonthDays[5] + w.perMonthDays[6] + w.perMonthDays[7]

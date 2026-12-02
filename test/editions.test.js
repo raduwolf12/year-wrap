@@ -16,7 +16,7 @@ for (const f of files) {
 }
 const editions = ctx.window.TrekWrapEditions
 const pick = ctx.window.TrekWrapPick
-const CORE = ['intro', 'trips', 'days', 'first', 'top', 'month', 'places', 'distance', 'countries', 'spend', 'personality', 'story', 'summary']
+const CORE = ['intro', 'trips', 'days', 'first', 'top', 'month', 'places', 'distance', 'spend', 'personality', 'story', 'summary']
 
 assert.strictEqual(editions.length, files.length, 'each editions/<year>.js must push exactly one edition')
 const seenYears = new Set(), seenIds = new Set()

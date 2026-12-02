@@ -61,6 +61,10 @@
     .story.wide .brand { left: 72px; }
     .story.wide .nav.prev { width: 30%; } .story.wide .nav.next { width: 70%; }
     .story.wide .sun { left: 78%; }
+    .next-btn { position: absolute; left: 20px; bottom: 20px; z-index: 5; width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
+      font: inherit; font-size: 22px; font-weight: 800; color: var(--fg); background: color-mix(in srgb, var(--fg) 16%, transparent); }
+    .next-btn span { position: absolute; bottom: 58px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 700; opacity: .85; }
+    .next-btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
     .soon-dots { display: flex; gap: 8px; margin-top: 14px; }
     .soon-dots i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; animation: soon-pulse 1.2s ease-in-out infinite; }
     .soon-dots i:nth-child(2) { animation-delay: .2s; } .soon-dots i:nth-child(3) { animation-delay: .4s; }
@@ -74,6 +78,7 @@
   </style>
   <!-- Editions: registry first, then one file per year. A new December release adds one line here. -->
   <script src="./editions/registry.js"></script>
+  <script src="./editions/2022.js"></script>
   <script src="./editions/2023.js"></script>
   <script src="./editions/2024.js"></script>
   <script src="./editions/2025.js"></script>
@@ -211,12 +216,6 @@
         var laps = w.distanceKm / EARTH_KM
         line(s, 'p', laps >= 0.1 ? 'About ' + (Math.round(laps * 10) / 10) + '× around the Earth. (A straight-line estimate.)' : 'A straight-line estimate between your trips.', .5)
       } },
-      countries: { has: function (w) { return w.countriesVisited > 0 }, build: function (s, w) {
-        line(s, 'k', 'Your Atlas now counts')
-        countUp(line(s, 'mega', '0', .1), w.countriesVisited)
-        line(s, 'h', w.countriesVisited === 1 ? 'country' : 'countries', .2)
-        line(s, 'p', 'All time. The map keeps filling up.', .5)
-      } },
       spend: { has: function (w) { return w.spend.length > 0 }, build: function (s, w) {
         var main = w.spend[0]
         line(s, 'k', 'You invested in memories')
@@ -246,7 +245,7 @@
         ;[['Trips', fmtNum(w.tripCount)], ['Days away', fmtNum(w.totalDays)], ['Places', fmtNum(w.totalPlaces)],
           w.busiestMonth ? ['Top month', peakMonth(w)] : null,
           w.longestTrip ? ['Longest trip', w.longestTrip.title] : null,
-          w.countriesVisited ? ['Countries', fmtNum(w.countriesVisited)] : (w.distanceKm ? ['Km', fmtNum(w.distanceKm)] : null)
+          w.distanceKm ? ['Km between trips', fmtNum(w.distanceKm)] : null
         ].filter(Boolean).forEach(function (r) { var d = el('div', null, r[0]); d.appendChild(el('b', null, r[1])); g.appendChild(d) })
         s.appendChild(g)
         var again = el('button', 'cta rise', 'Replay')
@@ -255,7 +254,7 @@
         s.appendChild(again)
       } }
     }
-    var DEFAULT_ORDER = ['intro', 'trips', 'days', 'first', 'top', 'month', 'places', 'distance', 'countries', 'spend', 'personality', 'story', 'summary']
+    var DEFAULT_ORDER = ['intro', 'trips', 'days', 'first', 'top', 'month', 'places', 'distance', 'spend', 'personality', 'story', 'summary']
 
     // Classic: built in, so years before the first edition (and a failed edition file) still get a wrap.
     var CLASSIC = {
@@ -338,6 +337,14 @@
       var prev = el('button', 'nav prev'); prev.setAttribute('aria-label', 'Previous')
       var next = el('button', 'nav next'); next.setAttribute('aria-label', 'Next')
       story.appendChild(bars); story.appendChild(holder); story.appendChild(prev); story.appendChild(next)
+      // Optional visible Next button (edition.nextButton), for self-paced editions.
+      var nextBtn = null
+      if (ed.nextButton) {
+        nextBtn = el('button', 'next-btn', '→'); nextBtn.setAttribute('aria-label', 'Next slide')
+        nextBtn.appendChild(el('span', null, 'Next'))
+        nextBtn.addEventListener('click', function (e) { e.stopPropagation(); go(idx + 1) })
+        story.appendChild(nextBtn)
+      }
       stage.appendChild(story)
       fit()
 
@@ -364,6 +371,7 @@
         slides[idx].build(s, w, kit)
         s.appendChild(el('div', 'brand', 'TREK WRAPPED ' + w.year + ' · ' + ed.name.toUpperCase()))
         holder.textContent = ''; holder.appendChild(s)
+        if (nextBtn) nextBtn.hidden = idx === slides.length - 1
         Array.prototype.forEach.call(bars.children, function (bar, j) {
           bar.className = j < idx ? 'done' : ''
           if (j === idx) { void bar.offsetWidth; bar.className = timed() ? 'now' : 'done' }
