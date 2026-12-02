@@ -1,11 +1,12 @@
 {
   "name": "year-wrap",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "type": "commonjs",
   "scripts": {
     "dev": "npx -y trek-plugin-sdk dev",
-    "pack": "npx -y trek-plugin-sdk pack"
+    "pack": "npx -y trek-plugin-sdk pack",
+    "test": "node test/editions.test.js"
   },
   "devDependencies": {
     "playwright": "^1.62.1",

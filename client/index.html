@@ -13,7 +13,7 @@
     .stage { display: flex; justify-content: center; padding: 0 16px 24px; }
     .state { color: var(--text-muted); text-align: center; }
 
-    /* The story: a 9:16 card, Spotify-Wrapped style. */
+    /* The story: a 9:16 card. Editions restyle it under .t-<id> (see editions/). */
     .story { position: relative; width: min(420px, 100%); aspect-ratio: 9 / 16;
       border-radius: 22px; overflow: hidden; color: #fff; user-select: none; box-shadow: 0 20px 60px rgba(0,0,0,.35);
       font-family: inherit; background: #111; }
@@ -56,57 +56,17 @@
     .brand { position: absolute; bottom: 16px; left: 26px; font-size: 12px; font-weight: 800; letter-spacing: .1em; opacity: .7; }
     .slide .deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
     .deco > * { position: absolute; }
-
-    /* ---- Editions: each year gets its own look (picked in themeFor). ---- */
-    /* Brutal: loud flat colour, heavy type, hard shadows, hazard stripes. */
-    .t-brutal { font-family: "Arial Black", "Helvetica Neue", Impact, sans-serif; }
-    .t-brutal .slide { border: 10px solid var(--fg); border-radius: 22px; }
-    .t-brutal .k { font-family: ui-monospace, Consolas, monospace; background: var(--fg); color: var(--bg); align-self: flex-start; padding: 4px 8px; opacity: 1; }
-    .t-brutal .mega { font-size: 116px; text-shadow: 6px 6px 0 var(--a); }
-    .t-brutal .h { text-transform: uppercase; }
-    .t-brutal .cta { border-radius: 0; box-shadow: 5px 5px 0 var(--a); }
-    .t-brutal .stripes { width: 150%; height: 64px; left: -25%; top: 9%; transform: rotate(-10deg); background: repeating-linear-gradient(45deg, var(--a) 0 14px, transparent 14px 28px); }
-    .t-brutal .box { width: 150px; height: 150px; border: 14px solid var(--b); bottom: 12%; right: -40px; animation: spin 16s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Sunset: retro gradient sky, striped setting sun, italic serif. */
-    .t-sunset { font-family: Georgia, "Times New Roman", serif; }
-    .t-sunset .h, .t-sunset .mega { font-style: italic; }
-    .t-sunset .mega { font-weight: 700; letter-spacing: -.02em; }
-    .t-sunset .k { font-family: ui-monospace, Consolas, monospace; }
-    .t-sunset .sun { width: 320px; height: 320px; border-radius: 50%; left: 50%; bottom: -130px; background: linear-gradient(var(--b), var(--a));
-      transform: translateX(-50%); animation: sunrise 1.4s cubic-bezier(.2,.8,.2,1) both;
-      -webkit-mask: linear-gradient(#000 42%, transparent 42%), repeating-linear-gradient(#000 0 13px, transparent 13px 21px);
-      mask: linear-gradient(#000 42%, transparent 42%), repeating-linear-gradient(#000 0 13px, transparent 13px 21px); }
-    @keyframes sunrise { from { transform: translate(-50%, 90px); opacity: 0; } }
-
-    /* Neon grid: dark synthwave night, glowing gradient numbers, moving floor. */
-    .t-grid .mega { background: linear-gradient(180deg, #fff 25%, var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 16px var(--a)); }
-    .t-grid .h { text-shadow: 0 0 14px var(--a); }
-    .t-grid .k { color: var(--b); opacity: 1; }
-    .t-grid .months .fill.top { background: var(--b); box-shadow: 0 0 16px var(--b); }
-    .t-grid .cta { box-shadow: 0 0 22px var(--a); }
-    .t-grid .floor { left: -50%; right: -50%; bottom: 0; height: 27%; transform: perspective(380px) rotateX(48deg); transform-origin: bottom;
-      background-image: linear-gradient(var(--a) 2px, transparent 2px), linear-gradient(90deg, var(--a) 2px, transparent 2px); background-size: 40px 40px;
-      -webkit-mask: linear-gradient(transparent, #000 35%); mask: linear-gradient(transparent, #000 35%); opacity: .9; animation: run 1.1s linear infinite; }
-    .t-grid .horizon { left: 0; right: 0; bottom: 14%; height: 2px; background: var(--b); box-shadow: 0 0 24px 6px var(--b); opacity: .6; }
-    @keyframes run { to { background-position: 0 40px; } }
-
-    /* Paper: cream scrapbook, tilted stickers, highlighter numbers. */
-    .t-paper { font-family: "Trebuchet MS", "Segoe UI", sans-serif; }
-    .t-paper .k { font-family: "Courier New", monospace; font-weight: 700; opacity: 1; }
-    .t-paper .mega { align-self: flex-start; background: var(--a); padding: 0 14px; rotate: -3deg; box-shadow: 6px 6px 0 var(--fg); }
-    .t-paper .h { rotate: -1deg; }
-    .t-paper .cta { border-radius: 4px; rotate: 2deg; }
-    .t-paper .sticker { width: 170px; height: 110px; border-radius: 8px; box-shadow: 0 6px 0 rgba(0,0,0,.12); }
-    .t-paper .tape { width: 120px; height: 30px; background: rgba(255,255,255,.55); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-    .t-paper .dots { width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(var(--fg) 2px, transparent 2.5px) 0 0 / 14px 14px; opacity: .25; }
-
     @media (prefers-reduced-motion: reduce) {
       .rise, .months .fill, .slide .shape, .deco > * { animation: none !important; opacity: 1; }
       .rise { transform: none; }
     }
   </style>
+  <!-- Editions: registry first, then one file per year. A new December release adds one line here. -->
+  <script src="./editions/registry.js"></script>
+  <script src="./editions/2023.js"></script>
+  <script src="./editions/2024.js"></script>
+  <script src="./editions/2025.js"></script>
+  <script src="./editions/2026.js"></script>
 </head>
 <body>
   <div class="bar">
@@ -122,45 +82,18 @@
     var MONTH_LETTERS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
     var EARTH_KM = 40075
     var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
-    // Editions. Palettes are [background, accent A, accent B, text]; one palette per slide, cycling.
-    function deco(d, cls, css) { var n = el('div', cls); if (css) n.style.cssText = css; d.appendChild(n) }
-    var THEMES = [
-      { id: 'grid', name: 'Neon Nights',
-        palettes: [['#0b0221', '#ff2bd6', '#2de2e6', '#fff'], ['#05061a', '#2de2e6', '#f6f740', '#fff'], ['#12001f', '#9d4edd', '#ff6ec7', '#fff'], ['#000814', '#00f5d4', '#fee440', '#fff']],
-        bg: function (p) { return 'radial-gradient(circle at 50% 100%, ' + p[1] + '55, ' + p[0] + ' 62%)' },
-        decor: function (d) { deco(d, 'horizon'); deco(d, 'floor') } },
-      { id: 'paper', name: 'Scrapbook',
-        palettes: [['#f4ecdc', '#ff6b6b', '#4ecdc4', '#1d1d1b'], ['#efe6d2', '#ffd23f', '#3a86ff', '#1d1d1b'], ['#f6efe4', '#06d6a0', '#ef476f', '#1d1d1b'], ['#ece4d4', '#ffbe0b', '#8338ec', '#1d1d1b']],
-        decor: function (d, p, i) {
-          var flip = i % 2
-          deco(d, 'sticker', 'background:' + p[1] + ';top:-30px;' + (flip ? 'left:-40px' : 'right:-40px') + ';transform:rotate(' + (flip ? -14 : 12) + 'deg)')
-          deco(d, 'tape', 'top:58px;' + (flip ? 'left:40px' : 'right:40px') + ';transform:rotate(' + (flip ? 8 : -8) + 'deg)')
-          deco(d, 'sticker', 'background:' + p[2] + ';bottom:-40px;' + (flip ? 'right:-50px' : 'left:-50px') + ';transform:rotate(' + (flip ? 9 : -10) + 'deg)')
-          deco(d, 'dots', 'bottom:70px;' + (flip ? 'left:-30px' : 'right:-30px'))
-        } },
-      { id: 'brutal', name: 'Loud',
-        palettes: [['#d7ff00', '#000', '#ff3d00', '#000'], ['#000', '#d7ff00', '#fff', '#fff'], ['#ff3d00', '#000', '#fff', '#000'], ['#f2f2f2', '#2b2bff', '#ff3d00', '#000'], ['#2b2bff', '#d7ff00', '#fff', '#fff']],
-        decor: function (d) { deco(d, 'stripes'); deco(d, 'box') } },
-      { id: 'sunset', name: 'Golden Hour',
-        palettes: [['#2d0b4e', '#ff6a3d', '#ffd166', '#fff'], ['#ff7e5f', '#feb47b', '#fff3b0', '#3a0d2e'], ['#0f2a5c', '#c6426e', '#ffb36b', '#fff'], ['#5b1a4d', '#f0784a', '#ffe08a', '#fff']],
-        bg: function (p) { return 'linear-gradient(180deg, ' + p[0] + ' 30%, ' + p[1] + ')' },
-        decor: function (d) { deco(d, 'sun') } },
-      { id: 'pop', name: 'Pop',
-        palettes: [['#1db954', '#191414', '#b6f36b', '#fff'], ['#7b2ff7', '#f107a3', '#2cd5ff', '#fff'], ['#ff4632', '#ffc864', '#7a0b2e', '#fff'], ['#0d3bff', '#ff8ad8', '#00e0b8', '#fff'],
-          ['#f037a5', '#ffd23f', '#4100f5', '#fff'], ['#121212', '#1db954', '#7b2ff7', '#fff'], ['#ff6b00', '#3a0ca3', '#ffd6a5', '#fff'], ['#00a37a', '#ffe14d', '#003b46', '#fff']],
-        decor: function (d, p) {
-          deco(d, 'shape', 'width:300px;height:300px;background:' + p[1] + ';top:-80px;right:-110px')
-          deco(d, 'shape', 'width:240px;height:240px;background:' + p[2] + ';bottom:-70px;left:-90px;animation-delay:-4s')
-        } }
-    ]
-    // 2026 gets the first edition, 2027 the next, and so on; earlier years count back (2025 = Pop).
-    function themeFor(year) { var n = THEMES.length; return THEMES[(((year - 2026) % n) + n) % n] }
 
     function el(tag, cls, text) {
       var n = document.createElement(tag)
       if (cls) n.className = cls
       if (text != null) n.textContent = text
       return n
+    }
+    function deco(d, cls, css) { var n = el('div', cls); if (css) n.style.cssText = css; d.appendChild(n); return n }
+    function line(s, cls, text, delay) {
+      var n = el(cls === 'h' ? 'h2' : 'div', cls, text)
+      n.classList.add('rise'); n.style.animationDelay = (delay || 0) + 's'
+      s.appendChild(n); return n
     }
     function fmtNum(n) { try { return new Intl.NumberFormat(locale || undefined).format(n) } catch (e) { return String(n) } }
     function fmtMoney(a, c) {
@@ -173,11 +106,12 @@
     }
     function plural(n, one, many) { return fmtNum(n) + ' ' + (n === 1 ? one : many) }
     function setState(msg) { stage.textContent = ''; stage.appendChild(el('div', 'state', msg)) }
+    function peakMonth(w) { return MONTHS[w.perMonthDays.indexOf(Math.max.apply(null, w.perMonthDays))] }
 
     // Animated count-up for the big numbers.
     function countUp(node, to, fmt) {
       fmt = fmt || fmtNum
-      if (REDUCED || to <= 0) { node.textContent = fmt(to); return }
+      if (REDUCED || to <= 0) { node.textContent = fmt(to); return node }
       var t0 = null
       function step(t) {
         if (!node.isConnected) return
@@ -188,9 +122,10 @@
       }
       node.textContent = fmt(0)
       requestAnimationFrame(step)
+      return node
     }
 
-    // A travel "personality", like Wrapped's listening personality. Pure fun, from the stats.
+    // Default travel personality; an edition can swap in its own set (e.g. 2025's clubs).
     function personality(w) {
       var avg = w.tripCount ? w.totalDays / w.tripCount : 0
       if (w.tripCount >= 8) return ['The Frequent Flyer', 'Bags barely unpacked. You treated the year like a departures board.']
@@ -200,50 +135,45 @@
       return ['The Curious Explorer', 'A bit of everything: new places, new routes, and a few you\'ll be back for.']
     }
 
-    // Each slide: function(w) -> {build(slideNode)} or null when it has nothing to show.
-    function buildSlides(w) {
-      var first = w.trips[0]
-      var top = w.trips.slice().sort(function (a, b) { return b.days - a.days }).slice(0, 5)
-      var pct = Math.round((w.totalDays / (w.year % 4 === 0 && (w.year % 100 !== 0 || w.year % 400 === 0) ? 366 : 365)) * 100)
-      var pers = personality(w)
-      var slides = []
-      function add(fn) { slides.push(fn) }
-      function line(s, cls, text, delay) { var n = el(cls === 'h' ? 'h2' : 'div', cls, text); n.classList.add('rise'); n.style.animationDelay = (delay || 0) + 's'; s.appendChild(n); return n }
-
-      add(function (s) {
-        line(s, 'k', 'TREK Wrapped · ' + themeFor(w.year).name + ' edition')
+    // ---- Slide library. Editions pick and order these by id, and can add their own. ----
+    // Each slide: { has(w)? -> false skips it, hold? -> no auto-advance, build(slideNode, w, kit) }
+    var SLIDES = {
+      intro: { build: function (s, w, k) {
+        line(s, 'k', 'TREK Wrapped · ' + k.edition.name + ' edition')
         line(s, 'mega', String(w.year), .15)
-        line(s, 'p', w.tripCount ? 'Your year in travel is ready. Tap to see where it took you.' : 'No dated trips in ' + w.year + ' yet. Plan one, and come back for your wrap.', .35)
-      })
-      if (!w.tripCount) return slides
-
-      add(function (s) {
+        line(s, 'p', w.tripCount ? (k.edition.tagline || 'Your year in travel is ready. Tap to see where it took you.').replace('{year}', w.year)
+          : 'No dated trips in ' + w.year + ' yet. Plan one, and come back for your wrap.', .35)
+      } },
+      trips: { build: function (s, w) {
         line(s, 'k', 'This year you went on')
         countUp(line(s, 'mega', '0', .1), w.tripCount)
         line(s, 'h', w.tripCount === 1 ? 'trip' : 'trips', .2)
         line(s, 'p', w.tripCount === 1 ? 'One trip, and you made it count.' : 'That\'s a new adventure about every ' + Math.max(1, Math.round(52 / w.tripCount)) + ' weeks.', .5)
-      })
-      add(function (s) {
+      } },
+      days: { build: function (s, w) {
+        var leap = w.year % 4 === 0 && (w.year % 100 !== 0 || w.year % 400 === 0)
         line(s, 'k', 'You spent')
         countUp(line(s, 'mega', '0', .1), w.totalDays)
         line(s, 'h', 'days away from home', .2)
-        line(s, 'p', 'That\'s ' + pct + '% of ' + w.year + ' spent somewhere else.', .5)
-      })
-      if (first) add(function (s) {
+        line(s, 'p', 'That\'s ' + Math.round(w.totalDays / (leap ? 366 : 365) * 100) + '% of ' + w.year + ' spent somewhere else.', .5)
+      } },
+      first: { has: function (w) { return !!w.trips[0] }, build: function (s, w) {
         line(s, 'k', 'It all started with')
-        line(s, 'h', first.title, .15).style.fontSize = '40px'
-        line(s, 'p', 'on ' + fmtDate(first.start) + '. Your first trip of the year.', .4)
-      })
-      add(function (s) {
+        line(s, 'h', w.trips[0].title, .15).style.fontSize = '40px'
+        line(s, 'p', 'on ' + fmtDate(w.trips[0].start) + '. Your first trip of the year.', .4)
+      } },
+      top: { build: function (s, w) {
         line(s, 'k', 'Your top trips')
         line(s, 'h', 'By days on the road', .1)
         var ol = el('ol', 'list rise'); ol.style.animationDelay = '.3s'
-        top.forEach(function (t) { var li = el('li', null, t.title); li.appendChild(el('small', null, plural(t.days, 'day', 'days'))); ol.appendChild(li) })
+        w.trips.slice().sort(function (a, b) { return b.days - a.days }).slice(0, 5).forEach(function (t) {
+          var li = el('li', null, t.title); li.appendChild(el('small', null, plural(t.days, 'day', 'days'))); ol.appendChild(li)
+        })
         s.appendChild(ol)
-      })
-      if (w.busiestMonth) add(function (s) {
+      } },
+      month: { has: function (w) { return !!w.busiestMonth }, build: function (s, w) {
         line(s, 'k', 'Your travel season peaked in')
-        line(s, 'h', MONTHS[w.perMonthDays.indexOf(Math.max.apply(null, w.perMonthDays))], .1).style.fontSize = '48px'
+        line(s, 'h', peakMonth(w), .1).style.fontSize = '48px'
         line(s, 'p', plural(w.busiestMonth.days, 'day', 'days') + ' away in a single month.', .3)
         var max = Math.max.apply(null, w.perMonthDays.concat([1]))
         var months = el('div', 'months')
@@ -256,39 +186,39 @@
           months.appendChild(col)
         })
         s.appendChild(months)
-      })
-      if (w.totalPlaces) add(function (s) {
+      } },
+      places: { has: function (w) { return w.totalPlaces > 0 }, build: function (s, w) {
         line(s, 'k', 'You saved')
         countUp(line(s, 'mega', '0', .1), w.totalPlaces)
         line(s, 'h', w.totalPlaces === 1 ? 'place' : 'places', .2)
         if (w.mostPlannedTrip) line(s, 'p', 'Most planned: ' + w.mostPlannedTrip.title + ', with ' + plural(w.mostPlannedTrip.places, 'place', 'places') + ' on the list.', .5)
-      })
-      if (w.distanceKm) add(function (s) {
+      } },
+      distance: { has: function (w) { return w.distanceKm > 0 }, build: function (s, w) {
         line(s, 'k', 'Trip to trip, you covered roughly')
         countUp(line(s, 'mega', '0', .1), w.distanceKm)
         line(s, 'h', 'kilometres', .2)
         var laps = w.distanceKm / EARTH_KM
         line(s, 'p', laps >= 0.1 ? 'About ' + (Math.round(laps * 10) / 10) + '× around the Earth. (A straight-line estimate.)' : 'A straight-line estimate between your trips.', .5)
-      })
-      if (w.countriesVisited) add(function (s) {
+      } },
+      countries: { has: function (w) { return w.countriesVisited > 0 }, build: function (s, w) {
         line(s, 'k', 'Your Atlas now counts')
         countUp(line(s, 'mega', '0', .1), w.countriesVisited)
         line(s, 'h', w.countriesVisited === 1 ? 'country' : 'countries', .2)
         line(s, 'p', 'All time. The map keeps filling up.', .5)
-      })
-      if (w.spend.length) add(function (s) {
+      } },
+      spend: { has: function (w) { return w.spend.length > 0 }, build: function (s, w) {
         var main = w.spend[0]
         line(s, 'k', 'You invested in memories')
         countUp(line(s, 'mega', '0', .1), Math.round(main.total), function (n) { return fmtMoney(n, main.currency) }).style.fontSize = '64px'
         w.spend.slice(1).forEach(function (o, i) { line(s, 'p', '+ ' + fmtMoney(o.total, o.currency), .25 + i * .1) })
         if (w.priciestTrip) line(s, 'p', 'Biggest splurge: ' + w.priciestTrip.title + ' (' + fmtMoney(w.priciestTrip.total, w.priciestTrip.currency) + ').', .5)
-      })
-      add(function (s) {
-        line(s, 'k', 'Your travel personality')
-        line(s, 'h', pers[0], .2).style.fontSize = '40px'
-        line(s, 'p', pers[1], .5)
-      })
-      add(function (s) {
+      } },
+      personality: { build: function (s, w, k) {
+        line(s, 'k', k.edition.personalityLabel || 'Your travel personality')
+        line(s, 'h', k.persona[0], .2).style.fontSize = '40px'
+        line(s, 'p', k.persona[1], .5)
+      } },
+      story: { build: function (s, w) {
         line(s, 'k', 'Your year, in a few words')
         var p = line(s, 'p', 'Want TREK to write your story? It uses your own AI provider and runs only when you ask.', .15)
         p.style.fontSize = '20px'
@@ -297,34 +227,58 @@
         btn.addEventListener('click', function (e) { e.stopPropagation(); loadStory(w.year, true, btn, p) })
         s.appendChild(btn)
         loadStory(w.year, false, btn, p)
-      })
-      add(function (s) {
+      } },
+      summary: { build: function (s, w, k) {
         line(s, 'k', 'My ' + w.year + ' TREK Wrapped')
-        line(s, 'h', pers[0], .1)
+        line(s, 'h', k.persona[0], .1)
         var g = el('div', 'summary rise'); g.style.animationDelay = '.25s'
         ;[['Trips', fmtNum(w.tripCount)], ['Days away', fmtNum(w.totalDays)], ['Places', fmtNum(w.totalPlaces)],
-          w.busiestMonth ? ['Top month', MONTHS[w.perMonthDays.indexOf(Math.max.apply(null, w.perMonthDays))]] : null,
+          w.busiestMonth ? ['Top month', peakMonth(w)] : null,
           w.longestTrip ? ['Longest trip', w.longestTrip.title] : null,
           w.countriesVisited ? ['Countries', fmtNum(w.countriesVisited)] : (w.distanceKm ? ['Km', fmtNum(w.distanceKm)] : null)
         ].filter(Boolean).forEach(function (r) { var d = el('div', null, r[0]); d.appendChild(el('b', null, r[1])); g.appendChild(d) })
         s.appendChild(g)
         var again = el('button', 'cta rise', 'Replay')
         again.style.animationDelay = '.5s'
-        again.addEventListener('click', function (e) { e.stopPropagation(); show(0) })
+        again.addEventListener('click', function (e) { e.stopPropagation(); k.go(0) })
         s.appendChild(again)
-      })
-      return slides
+      } }
+    }
+    var DEFAULT_ORDER = ['intro', 'trips', 'days', 'first', 'top', 'month', 'places', 'distance', 'countries', 'spend', 'personality', 'story', 'summary']
+
+    // Classic: built in, so years before the first edition (and a failed edition file) still get a wrap.
+    var CLASSIC = {
+      year: 0, id: 'pop', name: 'Classic',
+      palettes: [['#1db954', '#191414', '#b6f36b', '#fff'], ['#7b2ff7', '#f107a3', '#2cd5ff', '#fff'], ['#ff4632', '#ffc864', '#7a0b2e', '#fff'], ['#0d3bff', '#ff8ad8', '#00e0b8', '#fff'],
+        ['#f037a5', '#ffd23f', '#4100f5', '#fff'], ['#121212', '#1db954', '#7b2ff7', '#fff'], ['#ff6b00', '#3a0ca3', '#ffd6a5', '#fff'], ['#00a37a', '#ffe14d', '#003b46', '#fff']],
+      decor: function (d, p) {
+        deco(d, 'shape', 'width:300px;height:300px;background:' + p[1] + ';top:-80px;right:-110px')
+        deco(d, 'shape', 'width:240px;height:240px;background:' + p[2] + ';bottom:-70px;left:-90px;animation-delay:-4s')
+      }
+    }
+    function editionFor(year) {
+      return (window.TrekWrapPick && window.TrekWrapPick(window.TrekWrapEditions || [], year)) || CLASSIC
+    }
+    function applyEditionCss(ed) {
+      if (!ed.css || ed._styled) return
+      var st = document.createElement('style'); st.textContent = ed.css; document.head.appendChild(st)
+      ed._styled = true
     }
 
-    // --- Player: progress bars, tap left/right, arrows, hold to pause, auto-advance. ---
+    // ---- Player: progress bars, tap left/right, arrows, hold to pause, auto-advance. ----
     var player = null
-    function show(i) { if (player) player.go(i) }
 
     function play(w) {
       stage.textContent = ''
-      var slides = buildSlides(w)
-      var theme = themeFor(w.year)
-      var story = el('div', 'story t-' + theme.id)
+      var ed = editionFor(w.year)
+      applyEditionCss(ed)
+      var autoplay = ed.autoplay !== false
+      var DUR = ed.durationMs || 6500
+      var slides = (w.tripCount ? (ed.order || DEFAULT_ORDER) : ['intro'])
+        .map(function (id) { return (ed.slides && ed.slides[id]) || SLIDES[id] })
+        .filter(function (def) { return def && (!def.has || def.has(w)) })
+
+      var story = el('div', 'story t-' + ed.id)
       story.setAttribute('role', 'region')
       story.setAttribute('aria-roledescription', 'story')
       story.setAttribute('aria-label', 'Your ' + w.year + ' travel wrap')
@@ -337,26 +291,32 @@
       story.appendChild(bars); story.appendChild(holder); story.appendChild(prev); story.appendChild(next)
       stage.appendChild(story)
 
-      var idx = 0, timer = null, remaining = 0, startedAt = 0, DUR = 6500
+      var idx = 0, timer = null, remaining = 0, startedAt = 0
+      var kit = {
+        edition: ed, persona: (ed.personality || personality)(w),
+        el: el, line: line, deco: deco, countUp: countUp, plural: plural, fmtNum: fmtNum, fmtMoney: fmtMoney, fmtDate: fmtDate,
+        MONTHS: MONTHS, go: function (i) { go(i) }, next: function () { if (story.isConnected) go(idx + 1) }
+      }
+      function timed() { return autoplay && !slides[idx].hold && idx < slides.length - 1 }
       function tick(ms) {
         clearTimeout(timer)
         remaining = ms; startedAt = Date.now()
-        if (idx < slides.length - 1) timer = setTimeout(function () { go(idx + 1) }, ms)
+        if (timed()) timer = setTimeout(function () { go(idx + 1) }, ms)
       }
       function go(i) {
         idx = Math.max(0, Math.min(slides.length - 1, i))
-        var pal = theme.palettes[idx % theme.palettes.length]
+        var pal = ed.palettes[idx % ed.palettes.length]
         var s = el('section', 'slide')
-        s.style.background = theme.bg ? theme.bg(pal) : pal[0]
+        s.style.background = ed.bg ? ed.bg(pal) : pal[0]
         story.style.color = pal[3]
         ;['--bg', '--a', '--b', '--fg'].forEach(function (v, j) { story.style.setProperty(v, pal[j]) })
-        var d = el('div', 'deco'); theme.decor(d, pal, idx); s.appendChild(d)
-        slides[idx](s)
-        s.appendChild(el('div', 'brand', 'TREK WRAPPED ' + w.year + ' · ' + theme.name.toUpperCase()))
+        var d = el('div', 'deco'); ed.decor(d, pal, idx, kit); s.appendChild(d)
+        slides[idx].build(s, w, kit)
+        s.appendChild(el('div', 'brand', 'TREK WRAPPED ' + w.year + ' · ' + ed.name.toUpperCase()))
         holder.textContent = ''; holder.appendChild(s)
         Array.prototype.forEach.call(bars.children, function (bar, j) {
           bar.className = j < idx ? 'done' : ''
-          if (j === idx) { void bar.offsetWidth; bar.className = idx < slides.length - 1 ? 'now' : 'done' }
+          if (j === idx) { void bar.offsetWidth; bar.className = timed() ? 'now' : 'done' }
         })
         story.style.setProperty('--dur', DUR + 'ms')
         story.classList.remove('paused')
@@ -380,7 +340,7 @@
       story.addEventListener('click', function (e) { if (held) { held = false; e.stopPropagation() } }, true)
       story.addEventListener('pointerleave', function () { clearTimeout(holdT); resume() })
 
-      player = { go: go, stop: function () { clearTimeout(timer) } }
+      player = { stop: function () { clearTimeout(timer) } }
       go(0)
       story.focus({ preventScroll: true })
     }

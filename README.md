@@ -6,7 +6,7 @@
 
 ## What it does
 
-Year Wrap adds a page to the top navigation that plays your chosen year back as a story, one bold full-screen slide at a time:
+Year Wrap adds a page to the top navigation that plays your chosen year back as a story, one bold full-screen slide at a time. Which slides you see, and in what order, depends on the year's edition (below). The core set is:
 
 1. **Intro**: your year, big.
 2. **Trips**: how many you took, and how often that is.
@@ -22,21 +22,19 @@ Year Wrap adds a page to the top navigation that plays your chosen year back as 
 12. **Your story**: an optional summary written by your own AI provider. It only runs when you press the button, and it's cached.
 13. **Summary card** with your headline stats, and a replay button.
 
-### A new look every year
+### A new edition every December
 
-Each year gets its own edition, with different colours, type and moving decorations, so every wrap feels fresh:
+Like the big music recaps, every year gets its own edition: a new look and at least one new idea. Past years keep the edition they shipped with. A year whose edition hasn't been released yet borrows the newest earlier one.
 
-| Year | Edition | Look |
-|---|---|---|
-| 2026 | Neon Nights | Dark synthwave night, glowing numbers, a moving neon grid floor |
-| 2027 | Scrapbook | Cream paper, tilted stickers and tape, highlighter numbers |
-| 2028 | Loud | Flat neon colours, heavy type, hard shadows, hazard stripes |
-| 2029 | Golden Hour | Retro gradient sky, a striped setting sun, italic serif |
-| 2030 | Pop | Bold duotones with drifting colour blobs |
+| Year | Edition | Look | New idea |
+|---|---|---|---|
+| up to 2022 | Classic | Bold duotones with drifting colour blobs | The original slide set |
+| 2023 | Golden Hour | Retro gradient sky, a striped setting sun, italic serif | "Your season": days away split by season |
+| 2024 | Loud | Flat neon colours, heavy type, hard shadows, hazard stripes | Fewer, faster slides, plus your year in one word |
+| 2025 | Scrapbook | Cream paper, tilted stickers and tape, highlighter numbers | Self-paced (tap through), and travel clubs |
+| 2026 | Neon Nights | Dark synthwave night, glowing numbers, a moving neon grid floor | A quiz: guess which trip kept you away longest |
 
-After that the editions repeat (2031 is Neon Nights again), and earlier years count back (2025 is Pop). Editions are defined in `THEMES` in `client/index.html`.
-
-Slides with nothing to show are skipped. Tap the right side (or press →) to go forward, the left side (or ←) to go back, and hold (or press Space) to pause. Slides move on by themselves after a few seconds. Animations switch off when the system asks for reduced motion.
+Slides with nothing to show are skipped. Tap the right side (or press →) to go forward, the left side (or ←) to go back, and hold (or press Space) to pause. Most editions move on by themselves after a few seconds. Animations switch off when the system asks for reduced motion.
 
 Everything is computed when you open the page. Nothing runs in the background, and nothing is written to your trips.
 
@@ -65,7 +63,9 @@ Install the plugin from Admin, then Plugins, approve the permissions above and a
 npx trek-plugin-sdk dev
 ```
 
-Then open http://localhost:4317/preview. Sample data lives in `dev-fixtures.json`.
+Then open http://localhost:4317/preview. Sample data lives in `dev-fixtures.json`, with trips in several years so you can flip between editions. `npm test` checks every edition file.
+
+Each edition is one file in `client/editions/<year>.js`. To ship next December's, follow [docs/EDITIONS.md](docs/EDITIONS.md), starting from `docs/edition-template.js`.
 
 ## License
 

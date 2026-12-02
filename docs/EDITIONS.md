@@ -1,0 +1,48 @@
+# Releasing a new Year Wrap edition
+
+Every December the wrap gets a new edition: a new look, and at least one new idea. Past years keep the
+edition they shipped with forever. A year without its own edition yet borrows the newest earlier one, so
+nothing breaks while a release is in the works. Years before the first edition use the built-in Classic.
+
+| Year | Edition | Look | New idea |
+|---|---|---|---|
+| ≤ 2022 | Classic (built in) | Bold duotones, drifting colour blobs | The original slide set |
+| 2023 | Golden Hour | Retro gradient sky, striped setting sun, italic serif | "Your season": days away split by season |
+| 2024 | Loud | Flat neon, heavy type, hard shadows, hazard stripes | Fewer, faster slides plus "your year in one word" |
+| 2025 | Scrapbook | Cream paper, stickers and tape, highlighter numbers | Self-paced (no auto-advance), travel clubs |
+| 2026 | Neon Nights | Synthwave night, glowing numbers, moving neon floor | Tap-to-guess quiz: "which trip kept you away longest?" |
+
+## The idea behind it
+
+Spotify's Wrapped does two things each year, and an edition should do both:
+
+1. **A new visual identity**, not a recolour. Wrapped went from interlocking shapes (2022) to a chaotic
+   early-internet look (2023), loud colour and motion (2024), and a black-and-white magazine "mixtape" (2025).
+2. **At least one new mechanic.** Wrapped cut its content by about 40% while making it bolder (2024), and
+   added a guess-your-top-song quiz, listening clubs and self-paced viewing (2025).
+
+So each edition file sets the look (palettes, decor, CSS) **and** the content (slide order, a signature
+slide, optionally a personality set and pacing).
+
+## December checklist
+
+1. **Design** (start early, Spotify starts in June): pick a visual direction and one new idea that needs only
+   the data `/wrap` already returns (trips with days, places, months, spend, distance, countries).
+   Don't change the server for an edition: the AI story cache key doesn't include the edition.
+2. `cp docs/edition-template.js client/editions/<YEAR>.js` and fill in every TODO.
+3. Add `<script src="./editions/<YEAR>.js"></script>` in `client/index.html` after the previous year's line.
+4. Add a sample trip for `<YEAR>` to `dev-fixtures.json` (and restart `dev`; fixtures don't hot-reload).
+5. `npm test`: checks the file loads, is wired up, has valid palettes, scoped CSS, and the year mapping.
+6. `npx trek-plugin-sdk dev`, open http://localhost:4317/preview, and step through the new year, the year
+   before it (unchanged?) and a future year (borrows the new edition?). Check light and dark TREK themes.
+7. Retake `docs/screenshot.png` with the new edition, and add a row to the table above and in the README.
+8. Bump the **minor** version in `trek-plugin.json` and `package.json`, then `npx trek-plugin-sdk validate`.
+9. Commit, push, and publish the release (tag `vX.Y.0`).
+10. After packing, `unzip -l plugin.zip` must list `client/editions/<YEAR>.js`.
+
+## Rules of thumb
+
+- Keep text readable: check every palette's text colour against its background.
+- Respect reduced motion: animate decorations through CSS so the global reduced-motion rule turns them off.
+- Edition files load from the plugin's own path, which TREK's sandbox allows. If one fails to load, the
+  page falls back to the previous edition or Classic rather than breaking.
