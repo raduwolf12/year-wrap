@@ -222,6 +222,10 @@
         countUp(line(s, 'mega', '0', .1), Math.round(main.total), function (n) { return fmtMoney(n, main.currency) }).style.fontSize = '64px'
         w.spend.slice(1).forEach(function (o, i) { line(s, 'p', '+ ' + fmtMoney(o.total, o.currency), .25 + i * .1) })
         if (w.priciestTrip) line(s, 'p', 'Biggest splurge: ' + w.priciestTrip.title + ' (' + fmtMoney(w.priciestTrip.total, w.priciestTrip.currency) + ').', .5)
+        if (w.spendConverted && w.spendConverted.length) {
+          var note = line(s, 'p', 'Includes ' + w.spendConverted.join(', ') + ' converted at today\'s rates.', .6)
+          note.style.fontSize = '13px'; note.style.opacity = '.7'
+        }
       } },
       personality: { build: function (s, w, k) {
         line(s, 'k', k.edition.personalityLabel || 'Your travel personality')

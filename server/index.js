@@ -128,10 +128,15 @@ async function buildWrap(ctx, year) {
   const longest = tripCards.reduce((best, t) => (!best || t.days > best.days ? t : best), null)
   const mostPlaces = tripCards.reduce((best, t) => (!best || t.placeCount > best.placeCount ? t : best), null)
 
-  // Spending: each item in its trip's currency via TREK's frozen exchange rate (see spend.js).
+  // Spending: TREK's own conversion per item, then one total at today's rates (see spend.js).
   const costItems = await attempt(() => ctx.costs.listMine(), [])
-  const { spend: spendList, priciestTrip: priciest } = sumSpend(costItems,
-    inYear.map((t, i) => ({ id: t.trip.id, title: tripCards[i].title, currency: t.trip.currency || null })))
+  const spendTrips = inYear.map((t, i) => ({ id: t.trip.id, title: tripCards[i].title, currency: t.trip.currency || null }))
+  const fx = {}
+  if ((costItems || []).length) {
+    const bases = [...new Set(spendTrips.map((t) => String(t.currency || 'EUR').toUpperCase()))]
+    await mapLimit(bases, 2, async (b) => { const r = await attempt(() => ctx.rates.get(b), null); if (r) fx[b] = r })
+  }
+  const { spend: spendList, priciestTrip: priciest, convertedAtTodaysRate } = sumSpend(costItems, spendTrips, fx)
 
   const totalDays = tripCards.reduce((s, t) => s + t.days, 0)
   const totalPlaces = tripCards.reduce((s, t) => s + t.placeCount, 0)
@@ -150,6 +155,7 @@ async function buildWrap(ctx, year) {
     mostPlannedTrip: mostPlaces && mostPlaces.placeCount ? { title: mostPlaces.title, places: mostPlaces.placeCount } : null,
     spend: spendList,
     priciestTrip: priciest,
+    spendConverted: convertedAtTodaysRate,
     trips: tripCards.map(({ centroid, ...rest }) => rest),
   }
 }

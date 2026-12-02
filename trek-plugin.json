@@ -1,7 +1,7 @@
 {
   "id": "year-wrap",
   "name": "Year Wrap",
-  "version": "2.7.2",
+  "version": "2.8.0",
   "apiVersion": 1,
   "author": "raduwolf",
   "description": "Your travel year as a Wrapped-style story: swipeable full-screen slides for trips, days away, top trips, busiest month, places, spending, a travel personality and an optional AI-written story.",
@@ -13,6 +13,7 @@
     "db:own",
     "db:read:trips",
     "db:read:costs",
+    "rates:read",
     "ai:invoke",
     "hook:user-data"
   ],

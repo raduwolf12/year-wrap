@@ -49,6 +49,7 @@ The store image is `docs/screenshot.png`, shown above: one slide of the story pl
 | `db:own` | Stores the cached AI summary for each user and year in the plugin's private database. |
 | `db:read:trips` | Reads the trips you can access, plus each trip's saved places, to count trips, days and places. |
 | `db:read:costs` | Reads budget items to total your spending for the year. Skipped quietly if the Costs addon is off. |
+| `rates:read` | Reads TREK's cached exchange rates, so spending in different currencies adds up to one total (the same live conversion TREK's budget uses for expenses without a fixed rate). No personal data is sent. |
 | `ai:invoke` | Sends the summary figures to your own AI provider when you press the story button. |
 | `hook:user-data` | Lets TREK erase or export the cached summaries when an account is deleted or exported. |
 
