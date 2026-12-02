@@ -166,7 +166,7 @@ function storyPrompt(w) {
     `Trips: ${w.tripCount}`,
     `Days away: ${w.totalDays}`,
     `Places saved: ${w.totalPlaces}`,
-    w.distanceKm ? `Approx. distance between trips: ${w.distanceKm} km` : null,
+    w.distanceKm ? `Straight-line distance between destinations: ${w.distanceKm} km` : null,
     w.busiestMonth ? `Busiest month: ${w.busiestMonth.name} (${w.busiestMonth.days} days)` : null,
     w.longestTrip ? `Longest trip: ${w.longestTrip.title} (${w.longestTrip.days} days)` : null,
     w.spend.length ? `Spending: ${w.spend.map((s) => `${s.total} ${s.currency}`).join(', ')}` : null,

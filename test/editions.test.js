@@ -6,6 +6,8 @@ const vm = require('node:vm')
 
 const dir = path.join(__dirname, '..', 'client', 'editions')
 const html = fs.readFileSync(path.join(__dirname, '..', 'client', 'index.html'), 'utf8')
+// The page's own inline script must parse, or the whole wrap is blank.
+for (const [, src] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new vm.Script(src, { filename: 'client/index.html' })
 const files = fs.readdirSync(dir).filter((f) => /^\d{4}\.js$/.test(f)).sort()
 const ctx = { window: {} }
 vm.createContext(ctx)
