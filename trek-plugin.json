@@ -1,9 +1,9 @@
 {
   "id": "year-wrap",
   "name": "Year Wrap",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "apiVersion": 1,
-  "author": "radu.taraburca",
+  "author": "raduwolf",
   "description": "Your travel year as a Wrapped-style story: swipeable full-screen slides for trips, days away, top trips, busiest month, places, spending, a travel personality and an optional AI-written story.",
   "type": "page",
   "trek": ">=4.0.0 <6.0.0",

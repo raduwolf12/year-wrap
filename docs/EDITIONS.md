@@ -9,10 +9,10 @@ first edition use the built-in Classic, and a skipped year between two editions 
 | Year | Edition | Look | Gimmick / new idea |
 |---|---|---|---|
 | ≤ 2021 | Classic (built in) | Bold duotones, drifting colour blobs | The original slide set |
-| 2022 | Neon Nights | Synthwave night, glowing numbers, moving neon floor | Tap-to-guess quiz: "which trip kept you away longest?" |
-| 2023 | Golden Hour | Retro gradient sky, striped setting sun, italic serif | "Your season": days away split by season |
-| 2024 | Loud | Flat neon, heavy type, hard shadows, hazard stripes | Fewer, faster slides plus "your year in one word" |
-| 2025 | Scrapbook | Cream paper, stickers and tape, highlighter numbers | Self-paced (no auto-advance), travel clubs |
+| 2022 | Neon Nights | Synthwave night, glowing numbers, moving neon floor | Arcade quiz: guess your trip count, longest trip and busiest month for 1000 points each, then a high-score screen |
+| 2023 | Golden Hour | Retro gradient sky, striped setting sun, italic serif | Postcards: your trips as a stack of postcards to flip over and send off, plus your seasons |
+| 2024 | Loud | Flat neon, heavy type, hard shadows, hazard stripes | Scratch cards: scratch the foil off your big numbers and your word of the year |
+| 2025 | Scrapbook | Cream paper, stickers and tape, highlighter numbers | Instant photos: tap a blank photo and it develops into your stat; self-paced, with travel clubs |
 | 2026 | Afterglow | Grainy black, blurred iridescent light, coral/lime/lavender, centred | **Pack opening**: tear a foil pack, pull your top 3 trips as flip cards with rarities (#1 is holo), see your collection |
 
 ## The idea behind it
