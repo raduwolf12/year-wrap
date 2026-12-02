@@ -24,6 +24,10 @@
       "data": { "id": 3, "title": "New Year in Rome", "start_date": "2026-12-29", "end_date": "2027-01-03" },
       "places": [{ "id": 31, "name": "Colosseum", "lat": 41.89, "lng": 12.49 }],
       "costs": [{ "id": 3, "trip_id": 3, "name": "Apartment", "total_price": 600, "currency": "USD" }]
-    }
+    },
+    "4": { "members": [1], "data": { "id": 4, "title": "Iceland ring road", "start_date": "2025-06-02", "end_date": "2025-06-12" }, "places": [{ "id": 41, "name": "Reykjavik", "lat": 64.15, "lng": -21.94 }], "costs": [] },
+    "5": { "members": [1], "data": { "id": 5, "title": "Berlin", "start_date": "2028-05-01", "end_date": "2028-05-04" }, "places": [{ "id": 51, "name": "Mitte", "lat": 52.52, "lng": 13.40 }], "costs": [] },
+    "6": { "members": [1], "data": { "id": 6, "title": "Andalusia", "start_date": "2029-09-10", "end_date": "2029-09-20" }, "places": [{ "id": 61, "name": "Seville", "lat": 37.39, "lng": -5.98 }], "costs": [] },
+    "7": { "members": [1], "data": { "id": 7, "title": "Bali", "start_date": "2030-02-01", "end_date": "2030-02-15" }, "places": [{ "id": 71, "name": "Ubud", "lat": -8.51, "lng": 115.26 }], "costs": [] }
   }
 }

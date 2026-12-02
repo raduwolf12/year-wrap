@@ -22,9 +22,27 @@ Year Wrap adds a page to the top navigation that plays your chosen year back as 
 12. **Your story**: an optional summary written by your own AI provider. It only runs when you press the button, and it's cached.
 13. **Summary card** with your headline stats, and a replay button.
 
+### A new look every year
+
+Each year gets its own edition, with different colours, type and moving decorations, so every wrap feels fresh:
+
+| Year | Edition | Look |
+|---|---|---|
+| 2026 | Neon Nights | Dark synthwave night, glowing numbers, a moving neon grid floor |
+| 2027 | Scrapbook | Cream paper, tilted stickers and tape, highlighter numbers |
+| 2028 | Loud | Flat neon colours, heavy type, hard shadows, hazard stripes |
+| 2029 | Golden Hour | Retro gradient sky, a striped setting sun, italic serif |
+| 2030 | Pop | Bold duotones with drifting colour blobs |
+
+After that the editions repeat (2031 is Neon Nights again), and earlier years count back (2025 is Pop). Editions are defined in `THEMES` in `client/index.html`.
+
 Slides with nothing to show are skipped. Tap the right side (or press →) to go forward, the left side (or ←) to go back, and hold (or press Space) to pause. Slides move on by themselves after a few seconds. Animations switch off when the system asks for reduced motion.
 
 Everything is computed when you open the page. Nothing runs in the background, and nothing is written to your trips.
+
+## Screenshots
+
+The store image is `docs/screenshot.png`, shown above: one slide of the story player inside TREK.
 
 ## Permissions
 
