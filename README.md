@@ -32,7 +32,7 @@ Like the big music recaps, every year gets its own edition: a new look and at le
 | 2023 | Golden Hour | Retro gradient sky, a striped setting sun, italic serif | "Your season": days away split by season |
 | 2024 | Loud | Flat neon colours, heavy type, hard shadows, hazard stripes | Fewer, faster slides, plus your year in one word |
 | 2025 | Scrapbook | Cream paper, tilted stickers and tape, highlighter numbers | Self-paced (tap through), and travel clubs |
-| 2026 | Afterglow | Grainy black with blurred iridescent light, coral, lime and lavender type | A countdown to your top 3 trips as collectible flip cards, top months, a travel status, and a Year in Travel card |
+| 2026 | Afterglow | Grainy black with blurred iridescent light, coral, lime and lavender type | Pack opening: tear open a foil pack and pull your top 3 trips as collectible flip cards with rarities (the #1 card is holo), then see your collection |
 
 On a computer the story plays as a large landscape card that scales to your window; on phones and tablets it is a portrait story, like a social media story. Slides with nothing to show are skipped. Tap the right side (or press →) to go forward, the left side (or ←) to go back, and hold (or press Space) to pause. Most editions move on by themselves after a few seconds. Animations switch off when the system asks for reduced motion.
 

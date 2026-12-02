@@ -1,19 +1,19 @@
 # Releasing a new Year Wrap edition
 
-Every December the wrap gets a new edition: a new look, and at least one new idea. Past years keep the
+Every December the wrap gets a new edition: a new look, and one **gimmick**, a single interactive idea the whole edition is built around (2026: opening a card pack). Past years keep the
 edition they shipped with forever. Years after the newest edition show a "your wrap is being built, come
 back in December <year>" placeholder (no stats) until their edition ships; in December itself it says it's
 almost ready. Shipping `<YEAR>.js` replaces the placeholder for that year automatically. Years before the
 first edition use the built-in Classic, and a skipped year between two editions uses the earlier one.
 
-| Year | Edition | Look | New idea |
+| Year | Edition | Look | Gimmick / new idea |
 |---|---|---|---|
 | ≤ 2021 | Classic (built in) | Bold duotones, drifting colour blobs | The original slide set |
 | 2022 | Neon Nights | Synthwave night, glowing numbers, moving neon floor | Tap-to-guess quiz: "which trip kept you away longest?" |
 | 2023 | Golden Hour | Retro gradient sky, striped setting sun, italic serif | "Your season": days away split by season |
 | 2024 | Loud | Flat neon, heavy type, hard shadows, hazard stripes | Fewer, faster slides plus "your year in one word" |
 | 2025 | Scrapbook | Cream paper, stickers and tape, highlighter numbers | Self-paced (no auto-advance), travel clubs |
-| 2026 | Afterglow | Grainy black, blurred iridescent light, coral/lime/lavender, centred | Countdown to top-3 trip flip cards, top months, travel status, self-paced with a Next button |
+| 2026 | Afterglow | Grainy black, blurred iridescent light, coral/lime/lavender, centred | **Pack opening**: tear a foil pack, pull your top 3 trips as flip cards with rarities (#1 is holo), see your collection |
 
 ## The idea behind it
 
@@ -24,12 +24,14 @@ Spotify's Wrapped does two things each year, and an edition should do both:
 2. **At least one new mechanic.** Wrapped cut its content by about 40% while making it bolder (2024), and
    added a guess-your-top-song quiz, listening clubs and self-paced viewing (2025).
 
+2026 Wrapped added a third: **a gimmick**. Its top artists came as a pack of collectible cards to open. One tactile idea per year is what people remember and share, so every edition needs one.
+
 So each edition file sets the look (palettes, decor, CSS) **and** the content (slide order, a signature
 slide, optionally a personality set and pacing).
 
 ## December checklist
 
-1. **Design** (start early, Spotify starts in June): pick a visual direction and one new idea that needs only
+1. **Design** (start early, Spotify starts in June): pick a visual direction and one gimmick that needs only
    the data `/wrap` already returns (trips with days, places, months, spend, distance). There is no year-specific country data: the Atlas only stores an all-time list.
    Don't change the server for an edition: the AI story cache key doesn't include the edition.
 2. `cp docs/edition-template.js client/editions/<YEAR>.js` and fill in every TODO.

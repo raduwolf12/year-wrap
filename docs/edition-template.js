@@ -25,7 +25,7 @@
   // spend personality story summary. Must start with intro and include summary. Omit for all core slides.
   order: ['intro', 'trips', 'days', 'signature', 'top', 'month', 'places', 'spend', 'personality', 'story', 'summary'],
 
-  // This year's new idea: one or more slides only this edition has. Built only from /wrap data (see README).
+  // This year's gimmick: one or more slides only this edition has (2026: a card pack to tear open). Built only from /wrap data (see README).
   slides: {
     signature: {
       // has: function (w) { return w.trips.length >= 2 },   // return false to skip it for this viewer
