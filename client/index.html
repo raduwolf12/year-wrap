@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Year Wrap</title>
+  <!-- trek:ui -->
+  <style>
+    html, body { margin: 0; }
+    .bar { display: flex; align-items: center; gap: 12px; padding: 12px 20px; flex-wrap: wrap; }
+    .bar h1 { margin: 0; font-size: 18px; font-weight: 700; flex: 1; min-width: 120px; }
+    .bar select { width: auto; min-width: 96px; }
+    .stage { display: flex; justify-content: center; padding: 0 16px 24px; }
+    .state { color: var(--text-muted); text-align: center; }
+
+    /* The story: a 9:16 card, Spotify-Wrapped style. */
+    .story { position: relative; width: min(420px, 100%); aspect-ratio: 9 / 16;
+      border-radius: 22px; overflow: hidden; color: #fff; user-select: none; box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      font-family: inherit; background: #111; }
+    .progress { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; z-index: 3; }
+    .progress span { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
+    .progress i { display: block; height: 100%; width: 0; background: #fff; }
+    .progress .done i { width: 100%; }
+    .progress .now i { animation: fill var(--dur, 6s) linear forwards; }
+    .story.paused .progress .now i { animation-play-state: paused; }
+    @keyframes fill { to { width: 100%; } }
+    .nav { position: absolute; top: 0; bottom: 0; width: 35%; z-index: 2; background: none; border: 0; padding: 0; cursor: pointer; }
+    .nav:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+    .nav.prev { left: 0; } .nav.next { right: 0; width: 65%; }
+    .slide { position: absolute; inset: 0; padding: 48px 26px 30px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+    .slide .shape { position: absolute; border-radius: 50%; filter: blur(2px); opacity: .55; animation: drift 9s ease-in-out infinite alternate; }
+    @keyframes drift { to { transform: translate(30px, -40px) scale(1.15) rotate(25deg); } }
+    .slide > * { position: relative; }
+    .k { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+    .h { font-size: 30px; line-height: 1.12; font-weight: 800; margin: 0; }
+    .mega { font-size: 96px; line-height: .95; font-weight: 900; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .p { font-size: 17px; line-height: 1.45; font-weight: 600; opacity: .92; margin: 0; }
+    .rise { opacity: 0; transform: translateY(24px); animation: rise .6s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    .months { display: flex; align-items: flex-end; gap: 5px; height: 140px; margin-top: 18px; }
+    .months .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; height: 100%; }
+    .months .fill { width: 100%; border-radius: 6px 6px 2px 2px; background: rgba(255,255,255,.35); transform-origin: bottom; animation: grow .8s cubic-bezier(.2,.8,.2,1) both; }
+    .months .fill.top { background: #fff; }
+    .months .lbl { font-size: 11px; font-weight: 700; opacity: .8; }
+    @keyframes grow { from { transform: scaleY(0); } }
+    .list { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: n; }
+    .list li { counter-increment: n; display: flex; gap: 12px; align-items: baseline; font-size: 18px; font-weight: 700; padding: 6px 0; }
+    .list li::before { content: counter(n); font-size: 26px; font-weight: 900; min-width: 22px; }
+    .list small { font-weight: 600; opacity: .75; font-size: 13px; margin-left: auto; white-space: nowrap; }
+    .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin-top: 10px; }
+    .summary div { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; opacity: .9; }
+    .summary b { display: block; font-size: 26px; letter-spacing: -.02em; text-transform: none; margin-top: 2px; overflow-wrap: anywhere; }
+    .cta { z-index: 4; align-self: flex-start; margin-top: 16px; border: 0; border-radius: 999px; padding: 12px 20px;
+      font: inherit; font-weight: 800; font-size: 15px; background: #fff; color: #111; cursor: pointer; }
+    .cta:disabled { opacity: .6; cursor: default; }
+    .brand { position: absolute; bottom: 16px; left: 26px; font-size: 12px; font-weight: 800; letter-spacing: .1em; opacity: .7; }
+    @media (prefers-reduced-motion: reduce) {
+      .rise, .months .fill, .slide .shape { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <h1>Year Wrap</h1>
+    <select id="year" class="trek-select" aria-label="Year" data-trek-native></select>
+  </div>
+  <div class="stage" id="stage"><div class="state">Loading your year...</div></div>
+  <script>
+    var stage = document.getElementById('stage')
+    var yearSel = document.getElementById('year')
+    var loadSeq = 0, currentYear = null, locale = null
+    var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    var MONTH_LETTERS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
+    var EARTH_KM = 40075
+    var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+    // Wrapped-style duotones: [background, blob A, blob B, text-safe on white]
+    var PALETTES = [
+      ['#1db954', '#191414', '#b6f36b'], ['#7b2ff7', '#f107a3', '#2cd5ff'], ['#ff4632', '#ffc864', '#7a0b2e'],
+      ['#0d3bff', '#ff8ad8', '#00e0b8'], ['#f037a5', '#ffd23f', '#4100f5'], ['#121212', '#1db954', '#7b2ff7'],
+      ['#ff6b00', '#3a0ca3', '#ffd6a5'], ['#00a37a', '#ffe14d', '#003b46']
+    ]
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag)
+      if (cls) n.className = cls
+      if (text != null) n.textContent = text
+      return n
+    }
+    function fmtNum(n) { try { return new Intl.NumberFormat(locale || undefined).format(n) } catch (e) { return String(n) } }
+    function fmtMoney(a, c) {
+      try { return new Intl.NumberFormat(locale || undefined, { style: 'currency', currency: c, maximumFractionDigits: 0 }).format(a) }
+      catch (e) { return fmtNum(a) + ' ' + c }
+    }
+    function fmtDate(s) {
+      try { return new Date(s + 'T00:00:00Z').toLocaleDateString(locale || undefined, { month: 'long', day: 'numeric', timeZone: 'UTC' }) }
+      catch (e) { return s }
+    }
+    function plural(n, one, many) { return fmtNum(n) + ' ' + (n === 1 ? one : many) }
+    function setState(msg) { stage.textContent = ''; stage.appendChild(el('div', 'state', msg)) }
+
+    // Animated count-up for the big numbers.
+    function countUp(node, to, fmt) {
+      fmt = fmt || fmtNum
+      if (REDUCED || to <= 0) { node.textContent = fmt(to); return }
+      var t0 = null
+      function step(t) {
+        if (!node.isConnected) return
+        t0 = t0 || t
+        var p = Math.min(1, (t - t0) / 1100)
+        node.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3))))
+        if (p < 1) requestAnimationFrame(step)
+      }
+      node.textContent = fmt(0)
+      requestAnimationFrame(step)
+    }
+
+    // A travel "personality", like Wrapped's listening personality. Pure fun, from the stats.
+    function personality(w) {
+      var avg = w.tripCount ? w.totalDays / w.tripCount : 0
+      if (w.tripCount >= 8) return ['The Frequent Flyer', 'Bags barely unpacked. You treated the year like a departures board.']
+      if (avg >= 10) return ['The Slow Traveler', 'You don\'t visit places, you move in for a while. Long trips, deep dives.']
+      if (avg > 0 && avg <= 4) return ['The Weekend Escaper', 'Short, sharp getaways. You know exactly how much adventure fits into a few days.']
+      if (w.totalPlaces >= w.tripCount * 15) return ['The Master Planner', 'Every pin on the map, every corner saved. Nothing left to chance.']
+      return ['The Curious Explorer', 'A bit of everything: new places, new routes, and a few you\'ll be back for.']
+    }
+
+    // Each slide: function(w) -> {build(slideNode)} or null when it has nothing to show.
+    function buildSlides(w) {
+      var first = w.trips[0]
+      var top = w.trips.slice().sort(function (a, b) { return b.days - a.days }).slice(0, 5)
+      var pct = Math.round((w.totalDays / (w.year % 4 === 0 && (w.year % 100 !== 0 || w.year % 400 === 0) ? 366 : 365)) * 100)
+      var pers = personality(w)
+      var slides = []
+      function add(fn) { slides.push(fn) }
+      function line(s, cls, text, delay) { var n = el(cls === 'h' ? 'h2' : 'div', cls, text); n.classList.add('rise'); n.style.animationDelay = (delay || 0) + 's'; s.appendChild(n); return n }
+
+      add(function (s) {
+        line(s, 'k', 'TREK Wrapped')
+        line(s, 'mega', String(w.year), .15)
+        line(s, 'p', w.tripCount ? 'Your year in travel is ready. Tap to see where it took you.' : 'No dated trips in ' + w.year + ' yet. Plan one, and come back for your wrap.', .35)
+      })
+      if (!w.tripCount) return slides
+
+      add(function (s) {
+        line(s, 'k', 'This year you went on')
+        countUp(line(s, 'mega', '0', .1), w.tripCount)
+        line(s, 'h', w.tripCount === 1 ? 'trip' : 'trips', .2)
+        line(s, 'p', w.tripCount === 1 ? 'One trip, and you made it count.' : 'That\'s a new adventure about every ' + Math.max(1, Math.round(52 / w.tripCount)) + ' weeks.', .5)
+      })
+      add(function (s) {
+        line(s, 'k', 'You spent')
+        countUp(line(s, 'mega', '0', .1), w.totalDays)
+        line(s, 'h', 'days away from home', .2)
+        line(s, 'p', 'That\'s ' + pct + '% of ' + w.year + ' spent somewhere else.', .5)
+      })
+      if (first) add(function (s) {
+        line(s, 'k', 'It all started with')
+        line(s, 'h', first.title, .15).style.fontSize = '40px'
+        line(s, 'p', 'on ' + fmtDate(first.start) + '. Your first trip of the year.', .4)
+      })
+      add(function (s) {
+        line(s, 'k', 'Your top trips')
+        line(s, 'h', 'By days on the road', .1)
+        var ol = el('ol', 'list rise'); ol.style.animationDelay = '.3s'
+        top.forEach(function (t) { var li = el('li', null, t.title); li.appendChild(el('small', null, plural(t.days, 'day', 'days'))); ol.appendChild(li) })
+        s.appendChild(ol)
+      })
+      if (w.busiestMonth) add(function (s) {
+        line(s, 'k', 'Your travel season peaked in')
+        line(s, 'h', MONTHS[w.perMonthDays.indexOf(Math.max.apply(null, w.perMonthDays))], .1).style.fontSize = '48px'
+        line(s, 'p', plural(w.busiestMonth.days, 'day', 'days') + ' away in a single month.', .3)
+        var max = Math.max.apply(null, w.perMonthDays.concat([1]))
+        var months = el('div', 'months')
+        w.perMonthDays.forEach(function (d, i) {
+          var col = el('div', 'col')
+          var f = el('div', 'fill' + (d === max ? ' top' : ''))
+          f.style.height = (d ? Math.max(6, Math.round(d / max * 100)) : 3) + '%'
+          f.style.animationDelay = (.3 + i * .05) + 's'
+          col.appendChild(f); col.appendChild(el('div', 'lbl', MONTH_LETTERS[i]))
+          months.appendChild(col)
+        })
+        s.appendChild(months)
+      })
+      if (w.totalPlaces) add(function (s) {
+        line(s, 'k', 'You saved')
+        countUp(line(s, 'mega', '0', .1), w.totalPlaces)
+        line(s, 'h', w.totalPlaces === 1 ? 'place' : 'places', .2)
+        if (w.mostPlannedTrip) line(s, 'p', 'Most planned: ' + w.mostPlannedTrip.title + ', with ' + plural(w.mostPlannedTrip.places, 'place', 'places') + ' on the list.', .5)
+      })
+      if (w.distanceKm) add(function (s) {
+        line(s, 'k', 'Trip to trip, you covered roughly')
+        countUp(line(s, 'mega', '0', .1), w.distanceKm)
+        line(s, 'h', 'kilometres', .2)
+        var laps = w.distanceKm / EARTH_KM
+        line(s, 'p', laps >= 0.1 ? 'About ' + (Math.round(laps * 10) / 10) + '× around the Earth. (A straight-line estimate.)' : 'A straight-line estimate between your trips.', .5)
+      })
+      if (w.countriesVisited) add(function (s) {
+        line(s, 'k', 'Your Atlas now counts')
+        countUp(line(s, 'mega', '0', .1), w.countriesVisited)
+        line(s, 'h', w.countriesVisited === 1 ? 'country' : 'countries', .2)
+        line(s, 'p', 'All time. The map keeps filling up.', .5)
+      })
+      if (w.spend.length) add(function (s) {
+        var main = w.spend[0]
+        line(s, 'k', 'You invested in memories')
+        countUp(line(s, 'mega', '0', .1), Math.round(main.total), function (n) { return fmtMoney(n, main.currency) }).style.fontSize = '64px'
+        w.spend.slice(1).forEach(function (o, i) { line(s, 'p', '+ ' + fmtMoney(o.total, o.currency), .25 + i * .1) })
+        if (w.priciestTrip) line(s, 'p', 'Biggest splurge: ' + w.priciestTrip.title + ' (' + fmtMoney(w.priciestTrip.total, w.priciestTrip.currency) + ').', .5)
+      })
+      add(function (s) {
+        line(s, 'k', 'Your travel personality')
+        line(s, 'h', pers[0], .2).style.fontSize = '40px'
+        line(s, 'p', pers[1], .5)
+      })
+      add(function (s) {
+        line(s, 'k', 'Your year, in a few words')
+        var p = line(s, 'p', 'Want TREK to write your story? It uses your own AI provider and runs only when you ask.', .15)
+        p.style.fontSize = '20px'
+        var btn = el('button', 'cta rise', 'Write my story')
+        btn.style.animationDelay = '.35s'
+        btn.addEventListener('click', function (e) { e.stopPropagation(); loadStory(w.year, true, btn, p) })
+        s.appendChild(btn)
+        loadStory(w.year, false, btn, p)
+      })
+      add(function (s) {
+        line(s, 'k', 'My ' + w.year + ' TREK Wrapped')
+        line(s, 'h', pers[0], .1)
+        var g = el('div', 'summary rise'); g.style.animationDelay = '.25s'
+        ;[['Trips', fmtNum(w.tripCount)], ['Days away', fmtNum(w.totalDays)], ['Places', fmtNum(w.totalPlaces)],
+          w.busiestMonth ? ['Top month', MONTHS[w.perMonthDays.indexOf(Math.max.apply(null, w.perMonthDays))]] : null,
+          w.longestTrip ? ['Longest trip', w.longestTrip.title] : null,
+          w.countriesVisited ? ['Countries', fmtNum(w.countriesVisited)] : (w.distanceKm ? ['Km', fmtNum(w.distanceKm)] : null)
+        ].filter(Boolean).forEach(function (r) { var d = el('div', null, r[0]); d.appendChild(el('b', null, r[1])); g.appendChild(d) })
+        s.appendChild(g)
+        var again = el('button', 'cta rise', 'Replay')
+        again.style.animationDelay = '.5s'
+        again.addEventListener('click', function (e) { e.stopPropagation(); show(0) })
+        s.appendChild(again)
+      })
+      return slides
+    }
+
+    // --- Player: progress bars, tap left/right, arrows, hold to pause, auto-advance. ---
+    var player = null
+    function show(i) { if (player) player.go(i) }
+
+    function play(w) {
+      stage.textContent = ''
+      var slides = buildSlides(w)
+      var story = el('div', 'story')
+      story.setAttribute('role', 'region')
+      story.setAttribute('aria-roledescription', 'story')
+      story.setAttribute('aria-label', 'Your ' + w.year + ' travel wrap')
+      story.tabIndex = 0
+      var bars = el('div', 'progress')
+      slides.forEach(function () { var b = el('span'); b.appendChild(el('i')); bars.appendChild(b) })
+      var holder = el('div'); holder.setAttribute('aria-live', 'polite')
+      var prev = el('button', 'nav prev'); prev.setAttribute('aria-label', 'Previous')
+      var next = el('button', 'nav next'); next.setAttribute('aria-label', 'Next')
+      story.appendChild(bars); story.appendChild(holder); story.appendChild(prev); story.appendChild(next)
+      stage.appendChild(story)
+
+      var idx = 0, timer = null, remaining = 0, startedAt = 0, DUR = 6500
+      function tick(ms) {
+        clearTimeout(timer)
+        remaining = ms; startedAt = Date.now()
+        if (idx < slides.length - 1) timer = setTimeout(function () { go(idx + 1) }, ms)
+      }
+      function go(i) {
+        idx = Math.max(0, Math.min(slides.length - 1, i))
+        var pal = PALETTES[idx % PALETTES.length]
+        var s = el('section', 'slide')
+        s.style.background = pal[0]
+        var a = el('div', 'shape'); a.style.cssText = 'width:300px;height:300px;background:' + pal[1] + ';top:-80px;right:-110px'
+        var b = el('div', 'shape'); b.style.cssText = 'width:240px;height:240px;background:' + pal[2] + ';bottom:-70px;left:-90px;animation-delay:-4s'
+        s.appendChild(a); s.appendChild(b)
+        slides[idx](s)
+        s.appendChild(el('div', 'brand', 'TREK WRAPPED ' + w.year))
+        holder.textContent = ''; holder.appendChild(s)
+        Array.prototype.forEach.call(bars.children, function (bar, j) {
+          bar.className = j < idx ? 'done' : ''
+          if (j === idx) { void bar.offsetWidth; bar.className = idx < slides.length - 1 ? 'now' : 'done' }
+        })
+        story.style.setProperty('--dur', DUR + 'ms')
+        story.classList.remove('paused')
+        tick(DUR)
+      }
+      function pause() { if (story.classList.contains('paused')) return; story.classList.add('paused'); clearTimeout(timer); remaining -= Date.now() - startedAt }
+      function resume() { if (!story.classList.contains('paused')) return; story.classList.remove('paused'); tick(Math.max(0, remaining)) }
+
+      prev.addEventListener('click', function () { go(idx - 1) })
+      next.addEventListener('click', function () { go(idx + 1) })
+      story.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { go(idx + 1); e.preventDefault() }
+        else if (e.key === 'ArrowLeft') { go(idx - 1); e.preventDefault() }
+        else if (e.key === ' ' && e.target === story) { story.classList.contains('paused') ? resume() : pause(); e.preventDefault() }
+      })
+      // Hold to pause, like Instagram/Wrapped stories.
+      var holdT = null, held = false
+      story.addEventListener('pointerdown', function () { held = false; holdT = setTimeout(function () { held = true; pause() }, 250) })
+      story.addEventListener('pointerup', function () { clearTimeout(holdT); resume() })
+      // A hold is not a tap: swallow the click that follows it so the slide doesn't change.
+      story.addEventListener('click', function (e) { if (held) { held = false; e.stopPropagation() } }, true)
+      story.addEventListener('pointerleave', function () { clearTimeout(holdT); resume() })
+
+      player = { go: go, stop: function () { clearTimeout(timer) } }
+      go(0)
+      story.focus({ preventScroll: true })
+    }
+
+    function loadStory(year, regenerate, btn, target) {
+      if (regenerate) { btn.disabled = true; btn.textContent = 'Writing...' }
+      trek.invoke('/story', { method: 'POST', body: { year: year, regenerate: regenerate, cacheOnly: !regenerate } })
+        .then(function (r) {
+          if (year !== currentYear || !target.isConnected) return
+          if (r && r.story) { target.textContent = r.story; btn.textContent = 'Rewrite it' }
+          else if (regenerate) trek.notify('warning', (r && r.error) || 'Summary unavailable')
+        })
+        .catch(function (e) { if (regenerate) trek.notify('error', e.message) })
+        .then(function () { if (regenerate && btn.isConnected) { btn.disabled = false; if (btn.textContent === 'Writing...') btn.textContent = 'Write my story' } })
+    }
+
+    function load(year) {
+      currentYear = year
+      var seq = ++loadSeq
+      if (player) player.stop()
+      setState('Wrapping up your year...')
+      trek.invoke('/wrap?year=' + encodeURIComponent(year)).then(function (w) {
+        if (seq !== loadSeq) return
+        var years = w.availableYears.slice()
+        if (years.indexOf(year) < 0) years.unshift(year)
+        yearSel.textContent = ''
+        years.sort(function (a, b) { return b - a }).forEach(function (y) {
+          var o = document.createElement('option')
+          o.value = y; o.textContent = y; o.selected = y === year
+          yearSel.appendChild(o)
+        })
+        play(w)
+      }).catch(function (e) {
+        if (seq !== loadSeq) return
+        setState('Could not load your year: ' + e.message)
+      })
+    }
+
+    yearSel.addEventListener('change', function () { load(Number(yearSel.value)) })
+
+    var started = false
+    trek.onContext(function (ctx) {
+      locale = (ctx.formats && ctx.formats.locale) || ctx.locale || null
+      if (started) return
+      started = true
+      load(new Date().getFullYear())
+    })
+  </script>
+</body>
+</html>

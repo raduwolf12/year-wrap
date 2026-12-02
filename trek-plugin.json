@@ -1,0 +1,23 @@
+{
+  "id": "year-wrap",
+  "name": "Year Wrap",
+  "version": "2.0.0",
+  "apiVersion": 1,
+  "author": "radu.taraburca",
+  "description": "Your travel year as a Wrapped-style story: swipeable full-screen slides for trips, days away, top trips, busiest month, places, spending, a travel personality and an optional AI-written story.",
+  "type": "page",
+  "trek": ">=4.0.0 <5.0.0",
+  "license": "MIT",
+  "nativeModules": false,
+  "permissions": [
+    "db:own",
+    "db:read:trips",
+    "db:read:costs",
+    "db:read:atlas",
+    "ai:invoke",
+    "hook:user-data"
+  ],
+  "requiredAddons": [],
+  "pluginDependencies": [],
+  "icon": "GalleryVerticalEnd"
+}
