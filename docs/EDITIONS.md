@@ -45,6 +45,7 @@ slide, optionally a personality set and pacing).
 ## Rules of thumb
 
 - Keep text readable: check every palette's text colour against its background.
+- Check both layouts: desktop is a 960×540 landscape card (`.story.wide`, text column 560px wide), phones get the 9:16 portrait card. Narrow the preview window below 820px to see portrait. Decorations placed for portrait may need a `.story.wide` tweak in the edition CSS.
 - Respect reduced motion: animate decorations through CSS so the global reduced-motion rule turns them off.
 - Edition files load from the plugin's own path, which TREK's sandbox allows. If one fails to load, the
   page falls back to the previous edition or Classic rather than breaking.

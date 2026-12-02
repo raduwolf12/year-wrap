@@ -34,7 +34,7 @@ Like the big music recaps, every year gets its own edition: a new look and at le
 | 2025 | Scrapbook | Cream paper, tilted stickers and tape, highlighter numbers | Self-paced (tap through), and travel clubs |
 | 2026 | Neon Nights | Dark synthwave night, glowing numbers, a moving neon grid floor | A quiz: guess which trip kept you away longest |
 
-Slides with nothing to show are skipped. Tap the right side (or press →) to go forward, the left side (or ←) to go back, and hold (or press Space) to pause. Most editions move on by themselves after a few seconds. Animations switch off when the system asks for reduced motion.
+On a computer the story plays as a large landscape card that scales to your window; on phones and tablets it is a portrait story, like a social media story. Slides with nothing to show are skipped. Tap the right side (or press →) to go forward, the left side (or ←) to go back, and hold (or press Space) to pause. Most editions move on by themselves after a few seconds. Animations switch off when the system asks for reduced motion.
 
 Everything is computed when you open the page. Nothing runs in the background, and nothing is written to your trips.
 

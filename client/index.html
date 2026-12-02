@@ -54,6 +54,13 @@
       font: inherit; font-weight: 800; font-size: 15px; background: var(--fg); color: var(--bg); cursor: pointer; }
     .cta:disabled { opacity: .6; cursor: default; }
     .brand { position: absolute; bottom: 16px; left: 26px; font-size: 12px; font-weight: 800; letter-spacing: .1em; opacity: .7; }
+    /* Desktop (mouse/trackpad, wide window): a landscape card, drawn at 960×540 and zoomed to fit (see fit()). */
+    .story.wide { width: 960px; height: 540px; aspect-ratio: auto; border-radius: 26px; }
+    .story.wide .slide { padding: 56px 72px 48px; }
+    .story.wide .slide > *:not(.deco):not(.brand) { max-width: 560px; }
+    .story.wide .brand { left: 72px; }
+    .story.wide .nav.prev { width: 30%; } .story.wide .nav.next { width: 70%; }
+    .story.wide .sun { left: 78%; }
     .soon-dots { display: flex; gap: 8px; margin-top: 14px; }
     .soon-dots i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; animation: soon-pulse 1.2s ease-in-out infinite; }
     .soon-dots i:nth-child(2) { animation-delay: .2s; } .soon-dots i:nth-child(3) { animation-delay: .4s; }
@@ -288,6 +295,22 @@
       ed._styled = true
     }
 
+    // ---- Platform: landscape and bigger on desktop, portrait story on phones and tablets. ----
+    var DESKTOP = window.matchMedia ? matchMedia('(min-width: 820px) and (pointer: fine)') : { matches: false }
+    function fit() {
+      var story = stage.querySelector('.story')
+      if (!story) return
+      var wide = DESKTOP.matches
+      story.classList.toggle('wide', wide)
+      // The frame grows with its content, so vh is useless here; the screen height is a fair cap
+      // for the browser window (minus browser chrome, TREK's nav and our bar).
+      var byWidth = (stage.clientWidth - 32) / 960
+      var byHeight = ((window.screen && screen.availHeight) || 900) - 300
+      story.style.zoom = wide ? String(Math.max(0.6, Math.min(1.4, byWidth, byHeight / 540))) : ''
+    }
+    window.addEventListener('resize', fit)
+    if (DESKTOP.addEventListener) DESKTOP.addEventListener('change', fit)
+
     // ---- Player: progress bars, tap left/right, arrows, hold to pause, auto-advance. ----
     var player = null
 
@@ -313,6 +336,7 @@
       var next = el('button', 'nav next'); next.setAttribute('aria-label', 'Next')
       story.appendChild(bars); story.appendChild(holder); story.appendChild(prev); story.appendChild(next)
       stage.appendChild(story)
+      fit()
 
       var idx = 0, timer = null, remaining = 0, startedAt = 0
       var kit = {
