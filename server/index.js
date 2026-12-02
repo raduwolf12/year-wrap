@@ -1,5 +1,6 @@
 // Year Wrap — built plugin entry, runs in an isolated child process.
 const { definePlugin } = require('trek-plugin-sdk')
+const { sumSpend } = require('./spend')
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const DAY_MS = 86400000
@@ -127,32 +128,10 @@ async function buildWrap(ctx, year) {
   const longest = tripCards.reduce((best, t) => (!best || t.days > best.days ? t : best), null)
   const mostPlaces = tripCards.reduce((best, t) => (!best || t.placeCount > best.placeCount ? t : best), null)
 
-  // Spending: grouped per currency — no FX conversion, so nothing is invented.
-  const yearTripIds = new Set(tripCards.map((t) => t.id))
+  // Spending: each item in its trip's currency via TREK's frozen exchange rate (see spend.js).
   const costItems = await attempt(() => ctx.costs.listMine(), [])
-  const spend = {}
-  const spendByTrip = {}
-  for (const item of costItems || []) {
-    const tripId = item.trip_id ?? item.tripId
-    if (!yearTripIds.has(tripId)) continue
-    const amount = num(item.total_price)
-    if (amount == null) continue
-    const cur = item.currency || 'EUR'
-    spend[cur] = (spend[cur] || 0) + amount
-    const key = `${tripId}|${cur}`
-    spendByTrip[key] = (spendByTrip[key] || 0) + amount
-  }
-  const spendList = Object.entries(spend)
-    .map(([currency, total]) => ({ currency, total: Math.round(total * 100) / 100 }))
-    .sort((a, b) => b.total - a.total)
-  let priciest = null
-  for (const [key, total] of Object.entries(spendByTrip)) {
-    const [tripId, currency] = key.split('|')
-    if (!priciest || total > priciest.total) {
-      const t = tripCards.find((c) => String(c.id) === tripId)
-      priciest = { title: t ? t.title : 'Trip', currency, total: Math.round(total * 100) / 100 }
-    }
-  }
+  const { spend: spendList, priciestTrip: priciest } = sumSpend(costItems,
+    inYear.map((t, i) => ({ id: t.trip.id, title: tripCards[i].title, currency: t.trip.currency || null })))
 
   const totalDays = tripCards.reduce((s, t) => s + t.days, 0)
   const totalPlaces = tripCards.reduce((s, t) => s + t.placeCount, 0)
