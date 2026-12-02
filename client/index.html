@@ -14,7 +14,7 @@
     .state { color: var(--text-muted); text-align: center; }
 
     /* The story: a 9:16 card. Editions restyle it under .t-<id> (see editions/). */
-    .story { position: relative; width: min(420px, 100%); aspect-ratio: 9 / 16;
+    .story { position: relative; width: 420px; height: 747px; flex: none;
       border-radius: 22px; overflow: hidden; color: #fff; user-select: none; box-shadow: 0 20px 60px rgba(0,0,0,.35);
       font-family: inherit; background: #111; }
     .progress { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; z-index: 3; }
@@ -304,9 +304,12 @@
       story.classList.toggle('wide', wide)
       // The frame grows with its content, so vh is useless here; the screen height is a fair cap
       // for the browser window (minus browser chrome, TREK's nav and our bar).
-      var byWidth = (stage.clientWidth - 32) / 960
-      var byHeight = ((window.screen && screen.availHeight) || 900) - 300
-      story.style.zoom = wide ? String(Math.max(0.6, Math.min(1.4, byWidth, byHeight / 540))) : ''
+      // Fixed design size per layout (960x540 desktop, 420x747 phone), zoomed to fit width and screen height.
+      // Phones reserve more for TREK's top and bottom nav bars, so the card never slides under them.
+      var w = wide ? 960 : 420, h = wide ? 540 : 747
+      var room = ((window.screen && screen.availHeight) || 900) - (wide ? 300 : 250)
+      var z = Math.min(wide ? 1.4 : 1, (stage.clientWidth - 32) / w, room / h)
+      story.style.zoom = String(Math.max(0.45, z))
     }
     window.addEventListener('resize', fit)
     if (DESKTOP.addEventListener) DESKTOP.addEventListener('change', fit)
